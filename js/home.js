@@ -140,7 +140,30 @@
     $('photo').innerHTML = `<img src="${esc(site.photo)}" alt="${esc(t('hero.photoAlt'))}" loading="lazy" decoding="async">`;
   }
 
+  /* Formación académica (data/profile.js → EDUCATION) */
+  function renderEducation() {
+    const el = $('edu-list');
+    if (!el) return;
+    el.innerHTML = (window.EDUCATION || []).map((e) => `<li class="edu-row">
+      <div class="edu-main"><p class="edu-title">${esc(tx(e.title))}</p><p class="edu-inst">${esc(tx(e.institution))}</p></div>
+      <div class="edu-meta"><span>${esc(tx(e.dates))}</span>${tx(e.pill) ? `<span class="pill${e.current ? ' pill-live' : ''}">${e.current ? '<span class="led" aria-hidden="true"></span>' : ''}${esc(tx(e.pill))}</span>` : ''}</div>
+    </li>`).join('');
+  }
+
+  /* Herramientas y software (data/profile.js → TOOLS) */
+  function renderTools() {
+    const el = $('tools-list');
+    if (!el) return;
+    el.innerHTML = (window.TOOLS || []).map((x) => `<li class="tool">
+      <span class="tool-icon">${SYM.icon(x.icon, { size: 22 })}</span>
+      <div><h3 class="tool-title">${esc(tx(x.title))}</h3><p class="tool-sub">${esc(tx(x.subtitle))}</p></div>
+      ${(x.tags || []).length ? `<ul class="tags">${x.tags.map((t2) => `<li>${esc(tx(t2))}</li>`).join('')}</ul>` : ''}
+    </li>`).join('');
+  }
+
   function renderAll() {
+    renderEducation();
+    renderTools();
     renderTabs();
     renderProjects();
     renderStats();

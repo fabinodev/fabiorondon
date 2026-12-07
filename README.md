@@ -6,12 +6,13 @@ Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona 
 ## Estructura
 
 ```
-├── index.html            Inicio: héroe, categorías, tarjetas de proyectos, perfil, contacto
+├── index.html            Inicio: presentación, sobre mí, proyectos, formación, herramientas, contacto
 ├── proyecto.html         Plantilla única de proyecto (proyecto.html?id=...)
 ├── 404.html              Página de error con el mismo estilo
 ├── favicon.svg           Puerta AND (IEC 60617)
 ├── data/
 │   ├── projects.js       ← CATEGORÍAS Y PROYECTOS (el archivo que más vas a tocar)
+│   ├── profile.js        ← FORMACIÓN y HERRAMIENTAS
 │   └── site.js           ← Nombre, correo, LinkedIn, CV, foto
 ├── js/
 │   ├── i18n.js           ← Textos de la interfaz en ES y EN
@@ -57,6 +58,22 @@ Abre `data/projects.js`, copia un bloque de `PROJECTS` y cambia los datos. Nada 
 - **Si un campo falta o está vacío, su sección se oculta sola.**
 - Las tarjetas van de 4 en 4 (2×2). Desde el 5.º proyecto aparece otra página a la derecha (flechas ← →, puntos o deslizando con el dedo).
 - El contador "PROYECTOS PLC" del inicio se calcula solo.
+
+## Añadir formación o herramientas
+
+En `data/profile.js`:
+
+```js
+// EDUCATION: una fila por estudio, en el orden en que quieras mostrarlos
+{ title: { es: '...', en: '...' }, institution: '...', dates: '2025', pill: '40 h' }
+// current: true  → píldora verde con LED (p. ej. "EN CURSO")
+
+// TOOLS: una tarjeta por herramienta
+{ icon: 'motor', title: {es,en}, subtitle: {es,en}, tags: ['TIA Portal', { es: 'KOP', en: 'LAD' }] }
+// iconos: contact, hmi, motor, panel, cylinder, code
+```
+
+Los textos de "Sobre mí" y de la presentación están en `js/i18n.js` (claves `about.*` y `hero.*`).
 
 ## Añadir una categoría
 

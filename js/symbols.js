@@ -140,6 +140,13 @@
   const andIcon = (o = {}) => svg(24, 24, `<rect x="6" y="4" width="12" height="16" rx="0.5"/><path d="M1 9H6M1 15H6M18 12H23"/>${txt(12, 12, '&amp;', 7)}`, { size: 24, ...o });
   const tonIcon = (o = {}) => svg(24, 24, `<rect x="6" y="3" width="12" height="18" rx="0.5"/><path d="M6 8H18M1 12H6M1 17H6M18 12H23M18 17H23"/>`, { size: 24, ...o });
 
+  /* Iconos de herramientas (24 px, sección "Herramientas y software") */
+  const hmi = (o = {}) => svg(24, 24, `<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 13l3-3 2 2 4-4M9 21h6M12 17v4"/>`, { size: 24, ...o });
+  const motor = (o = {}) => svg(24, 24, `<circle cx="12" cy="12" r="7.5"/><path d="M9 14.5V9.5l3 3 3-3v5"/>`, { size: 24, ...o });
+  const panel = (o = {}) => svg(24, 24, `<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M8 6h3M8 12h3M8 18h3"/>`, { size: 24, ...o });
+  const cylinder = (o = {}) => svg(24, 24, `<rect x="2" y="8" width="13" height="8"/><path d="M8 8v8M8 12h14"/>`, { size: 24, ...o });
+  const code = (o = {}) => svg(24, 24, `<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>`, { size: 24, ...o });
+
   /* ---------- SEÑALES ---------- */
   function pulse(o = {}) {
     return svg(64, 16, `<path d="M1 13H10V3H22V13H34V3H40V13H63"/>`, { size: 64, ...o });
@@ -170,10 +177,11 @@
     contactNO, contactNC, coil, coilS, coilR, ladderRung,
     gateAND, gateOR, gateXOR, gateNOT, gateDiagram,
     fb, fbMini, grafcet, grafcetStep, robot, relay,
-    contact, coilIcon, andIcon, tonIcon, pulse, ramp, timing, divider
+    contact, coilIcon, andIcon, tonIcon, pulse, ramp, timing, divider,
+    hmi, motor, panel, cylinder, code
   };
   /* Iconos de 24 px para las categorías (campo icon de data/projects.js) */
-  const icons = { contact, robot, relay, coil: coilIcon, and: andIcon, ton: tonIcon, grafcet: grafcetStep };
+  const icons = { contact, robot, relay, coil: coilIcon, and: andIcon, ton: tonIcon, grafcet: grafcetStep, hmi, motor, panel, cylinder, code };
   const icon = (name, o = {}) => (icons[name] || contact)(o);
 
   /* Rellena <span data-sym="nombre" data-size="24" data-letter="S"></span> */

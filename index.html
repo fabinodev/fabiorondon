@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fabio Rondón — Automatización industrial · Portfolio</title>
+<title>Fabio Rondón — Ingeniería y automatización industrial</title>
 <meta name="description" content="Portfolio de automatización industrial: PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA.">
 <meta name="theme-color" content="#F3F4F6">
 <link rel="canonical" href="https://fabiorondon.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fabio Rondón · Portfolio">
-<meta property="og:title" content="Fabio Rondón — Automatización industrial · Portfolio">
-<meta property="og:description" content="PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA.">
+<meta property="og:title" content="Fabio Rondón — Ingeniería y automatización industrial">
+<meta property="og:description" content="Ingeniero Electrónico con mención en Automatización y Control Industrial. PLC Siemens, HMI/SCADA, cuadros eléctricos y neumática. Madrid.">
 <meta property="og:url" content="https://fabiorondon.netlify.app/">
 <meta property="og:image" content="https://fabiorondon.netlify.app/assets/og-image.png">
 <meta property="og:locale" content="es_ES">
@@ -29,9 +29,11 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span><span><span data-site="brand">FABIO RONDÓN</span> / AUTOMATION</span></a>
     <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Navegación principal">
-      <a class="nav-link" href="#proyectos" data-i18n="nav.projects">[F1] PROYECTOS</a>
-      <a class="nav-link" href="#perfil" data-i18n="nav.profile">[F2] PERFIL</a>
-      <a class="nav-link" href="#contacto" data-i18n="nav.contact">[F3] CONTACTO</a>
+      <a class="nav-link" href="#sobre" data-i18n="nav.about">[F1] SOBRE MÍ</a>
+      <a class="nav-link" href="#proyectos" data-i18n="nav.projects">[F2] PROYECTOS</a>
+      <a class="nav-link" href="#formacion" data-i18n="nav.education">[F3] FORMACIÓN</a>
+      <a class="nav-link" href="#herramientas" data-i18n="nav.tools">[F4] HERRAMIENTAS</a>
+      <a class="nav-link" href="#contacto" data-i18n="nav.contact">[F5] CONTACTO</a>
       <div class="lang" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Idioma">
         <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
@@ -47,58 +49,88 @@
     <div class="hero-main panel">
       <div class="hero-top"><span data-i18n="hero.mode">MODO: AUTO · CICLO CONTINUO</span><span class="run"><span class="led" aria-hidden="true"></span><span data-i18n="hero.run">RUN</span></span></div>
       <div>
-        <h1 data-i18n-html="hero.title">Lógica de control<br><span class="muted">para procesos industriales.</span></h1>
-        <p class="hero-lead" data-i18n="hero.lead">PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA. [Tu titulación] · buscando [prácticas / empleo].</p>
+        <h1 data-i18n-html="hero.title">Ingeniería enfocada en la <span class="muted">automatización y control industrial.</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">¡Hola! Bienvenid@ a mi página web.</p>
         <div class="cta-row">
           <a class="cta cta-dark" href="#proyectos" data-i18n="hero.ctaProjects">Ver proyectos →</a>
           <a class="cta cta-line" href="#contacto" data-i18n="hero.ctaContact">Contactar</a>
         </div>
       </div>
     </div>
-    <div class="hero-photo" id="photo"><span data-i18n="hero.photo">[TU FOTO]</span></div>
+    <div class="hero-photo-wrap">
+      <figure class="hero-photo">
+        <div class="hero-photo-img" id="photo"><span data-i18n="hero.photo">[TU FOTO]</span></div>
+        <figcaption data-site="name">Fabio Rondón</figcaption>
+      </figure>
+      <div class="hero-awl" role="img" data-i18n-attr="aria-label:awl.label" aria-label="Animación de un segmento de programa AWL ejecutándose línea a línea">
+        <div class="awl-head" aria-hidden="true"><span class="awl-ob">OB1: "Main Program Sweep (Cycle)"</span><span data-i18n="awl.segment">Segm. 1</span></div>
+        <div class="awl-code" aria-hidden="true">
+          <div class="awl-ln" style="animation-delay:0.0s"><span class="awl-n">1</span><span class="awl-op">U(</span><span></span><span class="awl-c"></span></div>
+          <div class="awl-ln" style="animation-delay:0.6s"><span class="awl-n">2</span><span class="awl-op">O</span><span>E 0.0</span><span class="awl-c" data-i18n="awl.c1">// Marcha</span></div>
+          <div class="awl-ln" style="animation-delay:1.2s"><span class="awl-n">3</span><span class="awl-op">O</span><span>A 4.0</span><span class="awl-c" data-i18n="awl.c2">// Autorretención</span></div>
+          <div class="awl-ln" style="animation-delay:1.8s"><span class="awl-n">4</span><span class="awl-op">)</span><span></span><span class="awl-c"></span></div>
+          <div class="awl-ln" style="animation-delay:2.4s"><span class="awl-n">5</span><span class="awl-op">UN</span><span>E 0.1</span><span class="awl-c" data-i18n="awl.c3">// Paro</span></div>
+          <div class="awl-ln" style="animation-delay:3.0s"><span class="awl-n">6</span><span class="awl-op">UN</span><span>E 0.2</span><span class="awl-c" data-i18n="awl.c4">// Térmico OK</span></div>
+          <div class="awl-ln" style="animation-delay:3.6s"><span class="awl-n">7</span><span class="awl-op">=</span><span>A 4.0</span><span class="awl-c" data-i18n="awl.c5">// Motor cinta</span></div>
+        </div>
+        <div class="awl-foot" aria-hidden="true"><span><span data-i18n="awl.cycle">CICLO</span> <b>12 ms</b></span><span class="awl-q">A 4.0<span class="awl-out"></span></span></div>
+      </div>
+    </div>
   </div>
 
-  <div class="stats">
-    <div class="stat panel">
-      <div class="stat-head"><span data-i18n="stats.projects">PROYECTOS PLC</span><span aria-hidden="true">CNT</span></div>
-      <p class="stat-big" id="stat-plc">04</p>
+  <div class="kpi panel">
+    <div class="kpi-cell">
+      <div class="kpi-head"><span data-i18n="stats.projects">PROYECTOS PLC</span><span aria-hidden="true">CNT</span></div>
+      <p class="kpi-big" id="stat-plc">04</p>
     </div>
-    <div class="stat panel">
-      <div class="stat-head"><span data-i18n="stats.plcs">AUTÓMATAS</span><span aria-hidden="true">CPU</span></div>
-      <p class="stat-mid">S7-300<br>S7-1200</p>
+    <div class="kpi-cell">
+      <div class="kpi-head"><span data-i18n="stats.plcs">AUTÓMATAS</span><span aria-hidden="true">CPU</span></div>
+      <p class="kpi-val">S7-300 · S7-1200</p>
     </div>
-    <div class="stat panel">
-      <div class="stat-head"><span data-i18n="stats.sim">SIMULACIÓN</span><span aria-hidden="true">SIM</span></div>
-      <p class="stat-mid">Factory I/O</p>
+    <div class="kpi-cell">
+      <div class="kpi-head"><span data-i18n="stats.sim">SIMULACIÓN</span><span aria-hidden="true">SIM</span></div>
+      <p class="kpi-val">Factory I/O</p>
     </div>
-    <div class="stat stat-on">
-      <div class="stat-head"><span data-i18n="stats.status">ESTADO</span><span>● ON</span></div>
-      <p class="stat-mid" data-i18n="stats.available">Disponible para incorporarme</p>
+    <div class="kpi-cell kpi-on">
+      <div class="kpi-head"><span data-i18n="stats.status">ESTADO</span><span>ON</span></div>
+      <p class="kpi-val" data-i18n="stats.available">Disponibilidad inmediata</p>
     </div>
   </div>
 </section>
 
-<div class="bus-space" data-sym="divider"></div>
+<section id="sobre" class="sec wrap" aria-labelledby="about-title">
+  <div class="about">
+    <div class="about-head">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="about.eyebrow">01 / SOBRE MÍ</span></p>
+      <h2 class="h2" id="about-title" data-i18n="about.title">Desarrollo de ingeniería y automatización.</h2>
+    </div>
+    <div class="about-text">
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+      <p data-i18n="about.p3"></p>
+      <p data-i18n="about.p4"></p>
+    </div>
+  </div>
+</section>
 
-<section id="proyectos" class="projects wrap" aria-labelledby="projects-title">
+<section id="proyectos" class="sec projects wrap" aria-labelledby="projects-title">
+  <div class="projects-head">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span><span data-i18n="projects.eyebrow">02 / PROYECTOS</span> · <span id="active-label">PLC</span></span></p>
+      <h2 class="h2" id="projects-title" data-i18n="projects.heading">Estaciones</h2>
+    </div>
+    <div class="pager">
+      <span class="count" id="count-label" aria-live="polite"></span>
+      <button type="button" class="arrow" id="prev" data-i18n-attr="aria-label:projects.prev" aria-label="Proyectos anteriores">←</button>
+      <button type="button" class="arrow primary" id="next" data-i18n-attr="aria-label:projects.next" aria-label="Proyectos siguientes">→</button>
+    </div>
+  </div>
+
   <div id="tabs" class="tabs" role="tablist" data-i18n-attr="aria-label:projects.tabs" aria-label="Categorías de proyectos"></div>
 
   <div id="panel" role="tabpanel">
-    <div class="projects-head">
-      <div>
-        <p class="label">01 / <span id="active-label">PLC</span></p>
-        <h2 id="projects-title" data-i18n="projects.heading">Estaciones</h2>
-      </div>
-      <div class="pager">
-        <span class="count" id="count-label" aria-live="polite"></span>
-        <button type="button" class="arrow" id="prev" data-i18n-attr="aria-label:projects.prev" aria-label="Proyectos anteriores">←</button>
-        <button type="button" class="arrow primary" id="next" data-i18n-attr="aria-label:projects.next" aria-label="Proyectos siguientes">→</button>
-      </div>
-    </div>
-
     <div id="track" class="track"></div>
     <div id="dots" class="dots"></div>
-
     <div id="empty" class="empty" hidden>
       <p class="standby">○ STANDBY</p>
       <p class="title"><span id="empty-label"></span>: <span data-i18n="projects.soon">próximamente</span></p>
@@ -108,33 +140,26 @@
   </div>
 </section>
 
-<div class="bus-space" data-sym="divider"></div>
-
-<section id="perfil" class="profile wrap">
-  <div class="profile-grid">
-    <div class="profile-text panel">
-      <p class="label" data-i18n="profile.label">02 / PERFIL</p>
-      <p class="big" data-i18n="profile.text">[Dos o tres frases sobre ti y lo que buscas.] Documento cada proyecto con GRAFCET, lista de E/S y vídeo del funcionamiento.</p>
-    </div>
-    <div class="stack panel">
-      <p class="label">STACK</p>
-      <dl>
-        <div><dt>PLC</dt><dd>S7-300 · S7-1200</dd></div>
-        <div><dt>SW</dt><dd>TIA Portal · SIMATIC Manager</dd></div>
-        <div><dt>LENG</dt><dd>KOP · GRAFCET</dd></div>
-        <div><dt>SIM</dt><dd>Factory I/O</dd></div>
-        <div><dt>SUP</dt><dd>HMI / SCADA</dd></div>
-        <div><dt>ROB</dt><dd>RoboDK <span class="amber" data-i18n="profile.learning">[aprendiendo]</span></dd></div>
-      </dl>
-    </div>
+<section id="formacion" class="education" aria-labelledby="edu-title">
+  <div class="sec wrap">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="edu.eyebrow">03 / FORMACIÓN</span></p>
+    <h2 class="h2" id="edu-title" data-i18n="edu.title">Formación académica</h2>
+    <ul class="edu-list" id="edu-list"></ul>
   </div>
 </section>
 
-<section id="contacto" class="contact wrap">
+<section id="herramientas" class="sec wrap" aria-labelledby="tools-title">
+  <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="tools.eyebrow">04 / HERRAMIENTAS</span></p>
+  <h2 class="h2" id="tools-title" data-i18n="tools.title">Herramientas y software</h2>
+  <p class="sec-lead" data-i18n="tools.lead">Del esquema eléctrico al programa del PLC: las tecnologías con las que trabajo.</p>
+  <ul class="tools" id="tools-list"></ul>
+</section>
+
+<section id="contacto" class="sec contact wrap" aria-labelledby="contact-title">
   <div class="contact-box">
     <div>
-      <p class="label" data-i18n="contact.label">03 / CONTACTO</p>
-      <h2 data-i18n="contact.title">¡Contáctame!</h2>
+      <p class="eyebrow eyebrow-dark"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="contact.label">05 / CONTACTO</span></p>
+      <h2 id="contact-title" data-i18n="contact.title">¡Contáctame!</h2>
     </div>
     <div class="contact-actions">
       <a class="c-mail" data-site-href="email" href="mailto:"><span data-site="email">[tu@correo.com]</span></a>
@@ -147,11 +172,12 @@
 </main>
 
 <footer class="site-footer wrap">
-  <span>© <span data-site="year">2026</span> <span data-site="brand">FABIO RONDÓN</span> · <span data-i18n="footer.status">SYS OK</span></span>
+  <span>© <span data-site="year">2026</span> <span data-site="name">Fabio Rondón</span> · <span data-i18n="footer.status">SYS OK</span></span>
 </footer>
 
 <script src="data/site.js"></script>
 <script src="data/projects.js"></script>
+<script src="data/profile.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/symbols.js"></script>
 <script src="js/common.js"></script>
