@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto — [Tu Nombre]</title>
+<meta name="description" content="Proyecto de automatización industrial: PLC, simulación y documentación técnica.">
+<meta name="theme-color" content="#F3F4F6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="[Tu Nombre] · Portfolio">
+<meta property="og:title" content="Proyecto — [Tu Nombre]">
+<meta property="og:description" content="Proyecto de automatización industrial: PLC, simulación y documentación técnica.">
+<meta property="og:image" content="https://fabiorondon.netlify.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span><span data-site="brand">[TU_NOMBRE]</span> / AUTOMATION</span></a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Navegación principal">
+      <a class="btn-ghost" href="index.html#proyectos" data-i18n="nav.back">← ESTACIONES</a>
+      <div class="lang" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- El contenido se genera desde data/projects.js (js/project.js) -->
+<main id="main"></main>
+
+<footer class="site-footer wrap">
+  <a href="index.html#proyectos" data-i18n="footer.back">← VOLVER A ESTACIONES</a>
+  <span>© <span data-site="year">2026</span> <span data-site="brand">[TU_NOMBRE]</span> · <span data-i18n="footer.status">SYS OK</span></span>
+</footer>
+
+<dialog id="lightbox" class="lightbox" data-i18n-attr="aria-label:lightbox.label" aria-label="Visor de imágenes">
+  <div class="lb-top"><span id="lb-count" aria-live="polite"></span>
+    <button type="button" class="lb-btn" id="lb-close" data-i18n-attr="aria-label:lightbox.close" aria-label="Cerrar visor">✕</button></div>
+  <div class="lb-stage">
+    <button type="button" class="lb-btn" id="lb-prev" data-i18n-attr="aria-label:lightbox.prev" aria-label="Imagen anterior">←</button>
+    <figure id="lb-figure"></figure>
+    <button type="button" class="lb-btn" id="lb-next" data-i18n-attr="aria-label:lightbox.next" aria-label="Imagen siguiente">→</button>
+  </div>
+  <div></div>
+</dialog>
+
+<noscript><p style="padding:32px;font-family:monospace">Esta página necesita JavaScript para mostrar el proyecto.</p></noscript>
+
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/symbols.js"></script>
+<script src="js/common.js"></script>
+<script src="js/project.js"></script>
+</body>
+</html>

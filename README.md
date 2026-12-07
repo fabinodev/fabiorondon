@@ -1,38 +1,129 @@
-# Fabio Rondón — Portfolio
+# [Tu Nombre] — Portfolio de automatización industrial
 
-Sitio web personal / portafolio de **Fabio Rondón**.
-
-🌐 **Sitio en vivo:** https://fabiorondon.netlify.app *(pendiente de publicar)*
-
-## Contenido
-
-- Presentación y perfil profesional
-- Proyectos destacados
-- Contacto y redes
-
-## Tecnologías
-
-- HTML5
-- CSS3
-- JavaScript
+Web estática (HTML, CSS y JavaScript sin frameworks ni compilación).
+Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona en **GitHub Pages**.
 
 ## Estructura
 
 ```
-fabiorondon/
-├── index.html      # Página principal
-├── netlify.toml    # Configuración de despliegue en Netlify
-└── README.md
+├── index.html            Inicio: héroe, categorías, tarjetas de proyectos, perfil, contacto
+├── proyecto.html         Plantilla única de proyecto (proyecto.html?id=...)
+├── 404.html              Página de error con el mismo estilo
+├── favicon.svg           Puerta AND (IEC 60617)
+├── data/
+│   ├── projects.js       ← CATEGORÍAS Y PROYECTOS (el archivo que más vas a tocar)
+│   └── site.js           ← Nombre, correo, LinkedIn, CV, foto
+├── js/
+│   ├── i18n.js           ← Textos de la interfaz en ES y EN
+│   ├── symbols.js        Simbología PLC en SVG (contactos, bobinas, puertas, TON, GRAFCET…)
+│   ├── common.js         Idioma, traducciones, copiar correo
+│   ├── home.js           Lógica de la página de inicio
+│   └── project.js        Lógica de la plantilla de proyecto y del visor de imágenes
+├── css/styles.css        Estilos (colores y medidas en variables al principio)
+├── assets/
+│   ├── img/  video/  docs/  cv/   Tus archivos
+│   └── og-image.png      Imagen al compartir el enlace en redes
+└── tools/og-image.html   Plantilla para regenerar og-image.png
 ```
+
+## Añadir un proyecto
+
+Abre `data/projects.js`, copia un bloque de `PROJECTS` y cambia los datos. Nada más.
+
+```js
+{
+  id: 'mi-proyecto',              // aparece en la URL: proyecto.html?id=mi-proyecto
+  category: 'plc',                // id de una categoría
+  code: 'ST-05',
+  led: '#16A34A',                 // verde funcionando · '#F59E0B' en curso · '#9CA3AF' pendiente
+  status: { es: 'FUNCIONANDO', en: 'RUNNING' },
+  title:   { es: '...', en: '...' },
+  summary: { es: '...', en: '...' },   // texto de la tarjeta
+  intro:   { es: '...', en: '...' },   // texto bajo el título en la página (si falta, usa summary)
+  tags: 'S7-1200 · KOP',
+  thumb: 'assets/img/mi-proyecto.jpg',
+  video: 'https://youtu.be/XXXXXXXX',
+  specs: { plc: '...', software: '...', language: {es,en}, simulation: '...', yearRole: {es,en} },
+  challenge: {es,en}, solution: {es,en}, keyDecision: {es,en},
+  gallery: [ { src: 'assets/img/foto1.jpg', alt: { es: '...', en: '...' } } ],
+  io: [ { addr: 'E 0.0', type: 'DI', desc: { es: '...', en: '...' } } ],
+  result: {es,en},
+  pdf: 'assets/docs/mi-proyecto.pdf'
+}
+```
+
+- Los textos llevan versión `es` y `en`. Los nombres técnicos que no se traducen (S7-300, Factory I/O) pueden ir como texto simple.
+- Un salto de línea `\n` dentro de un texto se convierte en un salto de línea en la web.
+- **Si un campo falta o está vacío, su sección se oculta sola.**
+- Las tarjetas van de 4 en 4 (2×2). Desde el 5.º proyecto aparece otra página a la derecha (flechas ← →, puntos o deslizando con el dedo).
+- El contador "PROYECTOS PLC" del inicio se calcula solo.
+
+## Añadir una categoría
+
+En `CATEGORIES` (mismo archivo), añade una línea:
+
+```js
+{ id: 'scada', icon: 'and', label: { es: 'SCADA', en: 'SCADA' } }
+```
+
+Iconos disponibles: `contact`, `robot`, `relay`, `coil`, `and`, `ton`, `grafcet`.
+Una categoría sin proyectos muestra el estado "Próximamente".
+
+## Poner un vídeo o una imagen
+
+- **Imagen de tarjeta:** súbela a `assets/img/` y pon su ruta en `thumb`. Sin imagen se ve un pequeño esquema de escalera o de puertas con el texto de `thumbPlaceholder`.
+- **Vídeo:** en `video` puedes poner
+  - un MP4 propio: `'assets/video/cajas.mp4'` (y opcionalmente `videoPoster: 'assets/img/cajas.jpg'`),
+  - un enlace de YouTube (`https://youtu.be/...` o `https://www.youtube.com/watch?v=...`),
+  - un enlace de Vimeo (`https://vimeo.com/123456`).
+  El reproductor solo se carga al pulsar ▶. Sin vídeo se muestra el espacio reservado con el texto de `videoPlaceholder`.
+- **Galería:** `gallery: [{ src, alt }]`. Las imágenes se abren a pantalla completa (flechas, Esc, deslizar). Si `src` está vacío se muestra el `placeholder`.
+- **Tu foto, CV, correo y LinkedIn:** en `data/site.js`. Sube el CV como `assets/cv/cv.pdf`.
+
+Consejo: imágenes en `.jpg` o `.webp` de unos 1600 px de ancho como máximo. Los vídeos largos mejor en YouTube.
+
+## Editar las traducciones
+
+- Textos de la interfaz (menú, botones, títulos): `js/i18n.js`, una clave por texto en `es` y en `en`.
+- Textos de proyectos y categorías: `data/projects.js`.
+
+El botón ES/EN cambia el idioma, se recuerda entre visitas y actualiza el `lang` de la página.
+La primera visita usa el idioma del navegador (inglés si es inglés; si no, español).
+
+## Simbología PLC
+
+`js/symbols.js` reúne los símbolos como funciones reutilizables. Devuelven SVG con trazo de 1,5 px y `currentColor`:
+
+```js
+el.innerHTML = SYM.contactNO({ size: 32 });   // —| |—
+SYM.contactNC(), SYM.coil(), SYM.coilS(), SYM.coilR(), SYM.ladderRung()
+SYM.gateAND(), SYM.gateOR(), SYM.gateXOR(), SYM.gateNOT(), SYM.gateDiagram()
+SYM.fb('TON' | 'TOF' | 'CTU'), SYM.grafcet(), SYM.timing(), SYM.pulse(), SYM.ramp()
+SYM.divider()                                  // separador de sección
+```
+
+En HTML: `<span data-sym="gateAND" data-size="44"></span>`.
 
 ## Ver en local
 
-No necesita instalación: abre `index.html` en el navegador.
+Abre la carpeta con un servidor sencillo (hace falta para que funcionen las rutas):
 
-## Despliegue
+```bash
+python3 -m http.server 8000
+# y abre http://localhost:8000
+```
 
-El sitio se publica automáticamente en [Netlify](https://www.netlify.com/) cada vez que se hace `push` a la rama `main`.
+## Publicar
+
+**Netlify (actual):** cada `push` a `main` publica la web sola. Los pull requests generan una vista previa.
+La configuración está en `netlify.toml` (`publish = "."`, sin compilación). Netlify usa `404.html` automáticamente.
+
+**GitHub Pages (alternativa):** en el repositorio, *Settings → Pages → Deploy from a branch → `main` / root*.
+El archivo `.nojekyll` ya está incluido. Nota: la página 404 usa rutas absolutas (`/css/...`), así que se ve bien en
+un dominio propio o en `usuario.github.io`; en una dirección tipo `usuario.github.io/repositorio/` la 404 saldría sin estilos.
+
+Al cambiar de dirección, actualiza `url` en `data/site.js` y las etiquetas `canonical` / `og:url` / `og:image` de `index.html` y `proyecto.html`.
 
 ## Autor
 
-**Fabio Rondón** — [@fabinodev](https://github.com/fabinodev)
+[Tu Nombre] — [@fabinodev](https://github.com/fabinodev)

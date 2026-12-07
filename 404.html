@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Página no encontrada</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F4F6">
+<!-- Rutas absolutas (/) porque esta página se sirve desde cualquier dirección -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true" style="background:#F59E0B;box-shadow:0 0 0 3px #F59E0B26"></span><span><span data-site="brand">[TU_NOMBRE]</span> / AUTOMATION</span></a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Navegación principal">
+      <div class="lang" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap e404">
+  <div class="panel e404-box">
+    <p class="code404" data-i18n="e404.code">FALLO 404 · DIRECCIÓN NO ENCONTRADA</p>
+    <div class="art"><span data-sym="contactNC" data-size="64"></span><span data-sym="timing"></span><span data-sym="grafcet" data-size="44"></span></div>
+    <h1 data-i18n="e404.title">Página no encontrada</h1>
+    <p data-i18n="e404.text">La dirección que buscas no existe. Vuelve al inicio para ver las estaciones.</p>
+    <a class="cta cta-dark" href="/" data-i18n="e404.home">← Volver al inicio</a>
+  </div>
+</main>
+
+<footer class="site-footer wrap">
+  <span>© <span data-site="year">2026</span> <span data-site="brand">[TU_NOMBRE]</span> · <span data-i18n="footer.status">SYS OK</span></span>
+</footer>
+
+<script src="/data/site.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/symbols.js"></script>
+<script src="/js/common.js"></script>
+<script>
+  APP.init();
+  const setTitle = () => { document.title = '404 — ' + APP.t('e404.title'); };
+  setTitle();
+  document.addEventListener('langchange', setTitle);
+</script>
+</body>
+</html>

@@ -1,20 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fabio Rondón — Portfolio</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; }
-    h1 { font-size: 2.5rem; margin: 0 0 .5rem; }
-    p { color: #94a3b8; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Tu Nombre] — Automatización industrial · Portfolio</title>
+<meta name="description" content="Portfolio de automatización industrial: PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA.">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="canonical" href="https://fabiorondon.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="[Tu Nombre] · Portfolio">
+<meta property="og:title" content="[Tu Nombre] — Automatización industrial · Portfolio">
+<meta property="og:description" content="PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA.">
+<meta property="og:url" content="https://fabiorondon.netlify.app/">
+<meta property="og:image" content="https://fabiorondon.netlify.app/assets/og-image.png">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main>
-    <h1>Fabio Rondón</h1>
-    <p>Portfolio en construcción 🚧</p>
-  </main>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span><span><span data-site="brand">[TU_NOMBRE]</span> / AUTOMATION</span></a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Navegación principal">
+      <a class="nav-link" href="#proyectos" data-i18n="nav.projects">[F1] PROYECTOS</a>
+      <a class="nav-link" href="#perfil" data-i18n="nav.profile">[F2] PERFIL</a>
+      <a class="nav-link" href="#contacto" data-i18n="nav.contact">[F3] CONTACTO</a>
+      <div class="lang" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn-dark" data-site-href="cv" href="assets/cv/cv.pdf" download data-i18n-attr="aria-label:nav.cvLabel" aria-label="Descargar CV en PDF"><span data-i18n="nav.cv">CV ↓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section id="inicio" class="hero wrap">
+  <div class="hero-grid">
+    <div class="hero-main panel">
+      <div class="hero-top"><span data-i18n="hero.mode">MODO: AUTO · CICLO CONTINUO</span><span class="run"><span class="led" aria-hidden="true"></span><span data-i18n="hero.run">RUN</span></span></div>
+      <div>
+        <h1 data-i18n-html="hero.title">Lógica de control<br><span class="muted">para procesos industriales.</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA. [Tu titulación] · buscando [prácticas / empleo].</p>
+        <div class="cta-row">
+          <a class="cta cta-dark" href="#proyectos" data-i18n="hero.ctaProjects">Ver proyectos →</a>
+          <a class="cta cta-line" href="#contacto" data-i18n="hero.ctaContact">Contactar</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo" id="photo"><span data-i18n="hero.photo">[TU FOTO]</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat panel">
+      <div class="stat-head"><span data-i18n="stats.projects">PROYECTOS PLC</span><span aria-hidden="true">CNT</span></div>
+      <p class="stat-big" id="stat-plc">04</p>
+    </div>
+    <div class="stat panel">
+      <div class="stat-head"><span data-i18n="stats.plcs">AUTÓMATAS</span><span aria-hidden="true">CPU</span></div>
+      <p class="stat-mid">S7-300<br>S7-1200</p>
+    </div>
+    <div class="stat panel">
+      <div class="stat-head"><span data-i18n="stats.sim">SIMULACIÓN</span><span aria-hidden="true">SIM</span></div>
+      <p class="stat-mid">Factory I/O</p>
+    </div>
+    <div class="stat stat-on">
+      <div class="stat-head"><span data-i18n="stats.status">ESTADO</span><span>● ON</span></div>
+      <p class="stat-mid" data-i18n="stats.available">Disponible para incorporarme</p>
+    </div>
+  </div>
+</section>
+
+<div class="bus-space" data-sym="divider"></div>
+
+<section id="proyectos" class="projects wrap" aria-labelledby="projects-title">
+  <div id="tabs" class="tabs" role="tablist" data-i18n-attr="aria-label:projects.tabs" aria-label="Categorías de proyectos"></div>
+
+  <div id="panel" role="tabpanel">
+    <div class="projects-head">
+      <div>
+        <p class="label">01 / <span id="active-label">PLC</span></p>
+        <h2 id="projects-title" data-i18n="projects.heading">Estaciones</h2>
+      </div>
+      <div class="pager">
+        <span class="count" id="count-label" aria-live="polite"></span>
+        <button type="button" class="arrow" id="prev" data-i18n-attr="aria-label:projects.prev" aria-label="Proyectos anteriores">←</button>
+        <button type="button" class="arrow primary" id="next" data-i18n-attr="aria-label:projects.next" aria-label="Proyectos siguientes">→</button>
+      </div>
+    </div>
+
+    <div id="track" class="track"></div>
+    <div id="dots" class="dots"></div>
+
+    <div id="empty" class="empty" hidden>
+      <p class="standby">○ STANDBY</p>
+      <p class="title"><span id="empty-label"></span>: <span data-i18n="projects.soon">próximamente</span></p>
+      <p class="text" data-i18n="projects.soonText">Estoy preparando los primeros proyectos de esta categoría.</p>
+      <div class="timing"><span data-sym="timing"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="bus-space" data-sym="divider"></div>
+
+<section id="perfil" class="profile wrap">
+  <div class="profile-grid">
+    <div class="profile-text panel">
+      <p class="label" data-i18n="profile.label">02 / PERFIL</p>
+      <p class="big" data-i18n="profile.text">[Dos o tres frases sobre ti y lo que buscas.] Documento cada proyecto con GRAFCET, lista de E/S y vídeo del funcionamiento.</p>
+    </div>
+    <div class="stack panel">
+      <p class="label">STACK</p>
+      <dl>
+        <div><dt>PLC</dt><dd>S7-300 · S7-1200</dd></div>
+        <div><dt>SW</dt><dd>TIA Portal · SIMATIC Manager</dd></div>
+        <div><dt>LENG</dt><dd>KOP · GRAFCET</dd></div>
+        <div><dt>SIM</dt><dd>Factory I/O</dd></div>
+        <div><dt>SUP</dt><dd>HMI / SCADA</dd></div>
+        <div><dt>ROB</dt><dd>RoboDK <span class="amber" data-i18n="profile.learning">[aprendiendo]</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact wrap">
+  <div class="contact-box">
+    <div>
+      <p class="label" data-i18n="contact.label">03 / CONTACTO</p>
+      <h2 data-i18n="contact.title">¡Contáctame!</h2>
+    </div>
+    <div class="contact-actions">
+      <a class="c-mail" data-site-href="email" href="mailto:"><span data-site="email">[tu@correo.com]</span></a>
+      <button type="button" class="c-line" data-copy-email data-i18n-attr="aria-label:contact.copyLabel" aria-label="Copiar correo al portapapeles"><span data-i18n="contact.copy">COPIAR</span></button>
+      <a class="c-line" data-site-href="linkedin" href="#" target="_blank" rel="noopener">LINKEDIN ↗</a>
+    </div>
+    <p class="visually-hidden" id="copy-status" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer wrap">
+  <span>© <span data-site="year">2026</span> <span data-site="brand">[TU_NOMBRE]</span> · <span data-i18n="footer.status">SYS OK</span></span>
+</footer>
+
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/symbols.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>
