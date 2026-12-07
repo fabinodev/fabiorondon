@@ -1,4 +1,4 @@
-# [Tu Nombre] — Portfolio de automatización industrial
+# Fabio Rondón — Portfolio de automatización industrial
 
 Web estática (HTML, CSS y JavaScript sin frameworks ni compilación).
 Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona en **GitHub Pages**.
@@ -126,4 +126,4 @@ Al cambiar de dirección, actualiza `url` en `data/site.js` y las etiquetas `can
 
 ## Autor
 
-[Tu Nombre] — [@fabinodev](https://github.com/fabinodev)
+Fabio Rondón — [@fabinodev](https://github.com/fabinodev)

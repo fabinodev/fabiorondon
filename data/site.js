@@ -3,8 +3,8 @@
    Cambia aquí tu nombre, correo, enlaces y CV. Se usan en todas las páginas.
    ===================================================================== */
 window.SITE = {
-  name: '[Tu Nombre]',            // Nombre visible (títulos, pie de página)
-  brand: '[TU_NOMBRE]',           // Marca de la cabecera: "[TU_NOMBRE] / AUTOMATION"
+  name: 'Fabio Rondón',            // Nombre visible (títulos, pie de página)
+  brand: 'FABIO RONDÓN',           // Marca de la cabecera: "FABIO RONDÓN / AUTOMATION"
   email: '[tu@correo.com]',       // Correo de contacto (botón y "copiar correo")
   linkedin: '#',                  // URL de tu perfil de LinkedIn
   cv: 'assets/cv/cv.pdf',         // Ruta del CV en PDF (sube el archivo con ese nombre)
