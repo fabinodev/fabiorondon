@@ -8,6 +8,8 @@
    ===================================================================== */
 window.I18N = {
   es: {
+    'theme.toDark': 'Activar modo oscuro',
+    'theme.toLight': 'Activar modo claro',
     'hero.photo': '[TU FOTO]',
     "meta.title": "{name} — Ingeniería y automatización industrial",
     "nav.about": "[F1] SOBRE MÍ",
@@ -105,6 +107,8 @@ window.I18N = {
     'e404.home': '← Volver al inicio'
   },
   en: {
+    'theme.toDark': 'Switch to dark mode',
+    'theme.toLight': 'Switch to light mode',
     'hero.photo': '[YOUR PHOTO]',
     "meta.title": "{name} — Industrial engineering and automation",
     "nav.about": "[F1] ABOUT",

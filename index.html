@@ -2,10 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* Tema antes de pintar: elección guardada o tema del sistema */(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabio Rondón — Ingeniería y automatización industrial</title>
 <meta name="description" content="Portfolio de automatización industrial: PLC Siemens en KOP y GRAFCET, simulación con Factory I/O y supervisión HMI/SCADA.">
-<meta name="theme-color" content="#F3F4F6">
+<meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1013" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://fabiorondon.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fabio Rondón · Portfolio">
@@ -38,6 +40,10 @@
         <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       </div>
+      <button type="button" class="theme-btn" data-theme-toggle data-i18n-attr="aria-label:theme.toDark" aria-label="Activar modo oscuro" aria-pressed="false">
+          <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
       <a class="btn-dark" data-site-href="cv" href="assets/cv/cv.pdf" download data-i18n-attr="aria-label:nav.cvLabel" aria-label="Descargar CV en PDF"><span data-i18n="nav.cv">CV ↓</span></a>
     </nav>
   </div>

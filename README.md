@@ -107,6 +107,11 @@ Consejo: imágenes en `.jpg` o `.webp` de unos 1600 px de ancho como máximo. Lo
 El botón ES/EN cambia el idioma, se recuerda entre visitas y actualiza el `lang` de la página.
 La primera visita usa el idioma del navegador (inglés si es inglés; si no, español).
 
+## Modo oscuro
+
+La web sigue el tema del sistema (claro u oscuro) y el visitante puede cambiarlo con el botón ☾ / ☀ de la cabecera; la elección se recuerda.
+Los colores de los dos temas están como variables al principio de `css/styles.css` (`:root` y `:root[data-theme="dark"]`).
+
 ## Simbología PLC
 
 `js/symbols.js` reúne los símbolos como funciones reutilizables. Devuelven SVG con trazo de 1,5 px y `currentColor`:

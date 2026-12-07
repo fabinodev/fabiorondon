@@ -78,6 +78,7 @@
     document.documentElement.lang = lang;
     applyI18n();
     syncLangButtons();
+    syncThemeButtons();
     if (!silent) document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
@@ -111,7 +112,38 @@
     });
   }
 
+  /* Modo claro / oscuro. El tema inicial lo pone un script en <head>
+     (elección guardada o tema del sistema) para que no haya parpadeo. */
+  const THEME_KEY = 'theme';
+  const theme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  function syncThemeButtons() {
+    const dark = theme() === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(dark));
+      b.setAttribute('aria-label', t(dark ? 'theme.toLight' : 'theme.toDark'));
+    });
+  }
+  function setTheme(next, save) {
+    document.documentElement.dataset.theme = next;
+    if (save) { try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* sin almacenamiento */ } }
+    syncThemeButtons();
+  }
+  function initTheme() {
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+      b.addEventListener('click', () => setTheme(theme() === 'dark' ? 'light' : 'dark', true)));
+    /* Si el visitante no ha elegido, sigue los cambios del sistema */
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const follow = (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (err) { /* nada */ }
+      if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'dark' : 'light', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', follow);
+    syncThemeButtons();
+  }
+
   function init() {
+    initTheme();
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
     applySite();
     if (window.SYM) window.SYM.hydrate();
