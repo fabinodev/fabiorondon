@@ -88,7 +88,7 @@ Una categoría sin proyectos muestra el estado "Próximamente".
 
 ## Poner un vídeo o una imagen
 
-- **Imagen de tarjeta:** súbela a `assets/img/` y pon su ruta en `thumb`. Sin imagen se ve un pequeño esquema de escalera o de puertas con el texto de `thumbPlaceholder`.
+- **Imagen de tarjeta:** súbela a `assets/img/` y pon su ruta en `thumb`. Si no hay `thumb` y el vídeo es de YouTube, se usa la portada del vídeo. Sin imagen se ve un pequeño esquema de escalera o de puertas con el texto de `thumbPlaceholder`.
 - **Vídeo:** en `video` puedes poner
   - un MP4 propio: `'assets/video/cajas.mp4'` (y opcionalmente `videoPoster: 'assets/img/cajas.jpg'`),
   - un enlace de YouTube (`https://youtu.be/...` o `https://www.youtube.com/watch?v=...`),

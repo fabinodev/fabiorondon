@@ -39,7 +39,7 @@ window.PROJECTS = [
     tags: 'S7-300 · KOP',
     thumb: '',                                   // imagen de la tarjeta, p. ej. 'assets/img/cajas.jpg'
     thumbPlaceholder: { es: '[VÍDEO · FACTORY I/O]', en: '[VIDEO · FACTORY I/O]' },
-    video: '',                                   // 'assets/video/cajas.mp4' o URL de YouTube / Vimeo
+    video: 'https://youtu.be/uB2QaSMXvVo',       // 'assets/video/cajas.mp4' o URL de YouTube / Vimeo
     videoPoster: '',                             // imagen previa para MP4 (opcional)
     videoLabel: { es: '● REC · FACTORY I/O', en: '● REC · FACTORY I/O' },
     videoPlaceholder: { es: '[VÍDEO DEL PROYECTO · 00:00]', en: '[PROJECT VIDEO · 00:00]' },
@@ -80,17 +80,15 @@ window.PROJECTS = [
   },
 
   {
-    id: 'fabricacion-resortes',
+    id: 'elevador-industrial',
     category: 'plc',
     code: 'ST-02',
     led: '#16A34A',
-    title: { es: 'Fabricación automatizada de resortes', en: 'Automated spring manufacturing' },
-    summary: {
-      es: 'Proyecto de tesis: proceso manual llevado a S7-1200 con GRAFCET y HMI/SCADA.',
-      en: 'Thesis project: a manual process moved to an S7-1200 with GRAFCET and HMI/SCADA.'
-    },
-    tags: 'S7-1200 · GRAFCET',
-    thumbPlaceholder: { es: '[CAPTURA HMI / SCADA]', en: '[HMI / SCADA SCREENSHOT]' }
+    title: { es: 'Elevador industrial automatizado', en: 'Automated industrial elevator' },
+    summary: { es: '[Una línea sobre el proyecto.]', en: '[One line about the project.]' },
+    tags: '[TAGS]',
+    video: 'https://youtu.be/jWawbR2LFGM',
+    thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
   },
 
   {
@@ -108,13 +106,16 @@ window.PROJECTS = [
   },
 
   {
-    id: 'proyecto-04',
+    id: 'fabricacion-resortes',
     category: 'plc',
     code: 'ST-04',
-    led: '#9CA3AF',
-    title: { es: '[Nombre del proyecto 04]', en: '[Project 04 name]' },
-    summary: { es: '[Una línea sobre el proyecto.]', en: '[One line about the project.]' },
-    tags: '[TAGS]',
-    thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
+    led: '#16A34A',
+    title: { es: 'Fabricación automatizada de resortes', en: 'Automated spring manufacturing' },
+    summary: {
+      es: 'Proyecto de tesis: proceso manual llevado a S7-1200 con GRAFCET y HMI/SCADA.',
+      en: 'Thesis project: a manual process moved to an S7-1200 with GRAFCET and HMI/SCADA.'
+    },
+    tags: 'S7-1200 · GRAFCET',
+    thumbPlaceholder: { es: '[CAPTURA HMI / SCADA]', en: '[HMI / SCADA SCREENSHOT]' }
   }
 ];

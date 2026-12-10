@@ -24,8 +24,11 @@
 
   function card(p, i) {
     const title = tx(p.title);
-    const media = p.thumb
-      ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async">`
+    /* Sin miniatura propia: si el vídeo es de YouTube, se usa su portada */
+    const yt = !p.thumb && p.video && (p.video.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/) || [])[1];
+    const thumb = p.thumb || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
+    const media = thumb
+      ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async">`
       : `<span class="diagram">${diagramFor(p, i)}</span><span>${esc(tx(p.thumbPlaceholder))}</span>`;
     const hasVideo = p.video || tx(p.videoPlaceholder);
     return `<a class="card" href="proyecto.html?id=${encodeURIComponent(p.id)}">
