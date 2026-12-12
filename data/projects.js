@@ -81,7 +81,7 @@ window.PROJECTS = [
       es: 'Un S7-300 llena y vacía un tanque de agua en ciclo automático solo con señales digitales, con seguridad y detección de fallos.',
       en: 'An S7-300 fills and drains a water tank in an automatic cycle using digital signals only, with safety and fault detection.'
     },
-    tags: { es: 'S7-300 · CONTROL DIGITAL', en: 'S7-300 · DIGITAL CONTROL' },
+    tags: 'S7-300 · KOP · AWL',
     detail: true,
     video: 'https://youtu.be/7drc12LXYXw',
     thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }

@@ -14,6 +14,7 @@ window.PROJECT_DETAILS['tanque-control-digital'] = {
   badges: [
     { t: 'SIEMENS S7-300', accent: true },
     { t: { es: 'Control digital', en: 'Digital control' }, accent: true },
+    { t: 'KOP · AWL' },
     { t: 'Factory I/O' },
     { t: { es: 'Vigilancia por tiempo', en: 'Time monitoring' } },
     { t: { es: 'Seguridad y fallos', en: 'Safety and faults' } }
@@ -24,7 +25,7 @@ window.PROJECT_DETAILS['tanque-control-digital'] = {
     { k: { es: 'SIMULACIÓN', en: 'SIMULATION' }, v: { es: 'Factory I/O\nPlanta 3D', en: 'Factory I/O\n3D plant' } }
   ],
   highlight: { k: { es: 'TIEMPO DE VACIADO', en: 'DRAIN TIME' }, v: '25 s', x: { es: 'CICLO AUTOMÁTICO', en: 'AUTOMATIC CYCLE' } },
-  footerTags: 'S7-300 · CONTROL DIGITAL · FACTORY I/O',
+  footerTags: 'S7-300 · KOP · AWL · FACTORY I/O',
 
   chapters: [
     {
