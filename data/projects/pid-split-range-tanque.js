@@ -79,11 +79,8 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
             { es: 'Las dos válvulas **nunca trabajan a la vez**. Así no se desperdicia líquido y el comportamiento es predecible.', en: 'The two valves **never work at the same time**. No liquid is wasted and the behaviour is predictable.' }
           ],
           code: {
-            label: { es: 'Esquema conceptual del split range', en: 'Conceptual outline of the split range' },
-            text: {
-              es: '{c:// Split range (esquema conceptual)}\n{k:CONT_C}  {c:(FB41 · OB35 · 100 ms)}\n  {s:LMN} := salida PID {c:// -100 … 100 %}\n\n{k:SI} LMN > 0\n  {s:llenado} := LMN\n  {s:vaciado} := 0\n{k:SI} LMN < 0\n  {s:vaciado} := -LMN\n  {s:llenado} := 0',
-              en: '{c:// Split range (conceptual outline)}\n{k:CONT_C}  {c:(FB41 · OB35 · 100 ms)}\n  {s:LMN} := PID output {c:// -100 … 100 %}\n\n{k:IF} LMN > 0\n  {s:fill} := LMN\n  {s:drain} := 0\n{k:IF} LMN < 0\n  {s:drain} := -LMN\n  {s:fill} := 0'
-            }
+            label: { es: 'Bloque PID real (KOP, Segm. 6)', en: 'Actual PID block (LAD, Network 6)' },
+            text: '{c:// Segm. 6: BLOQUE PID}\n{k:FB41} "CONT_C"  {c:DB41}\n  {s:MAN_ON}  := "PID_MAN"            {c:M0.2}\n  {s:P_SEL}   := "TRUE"               {c:M0.1}\n  {s:I_SEL}   := "TRUE"               {c:M0.1}\n  {s:D_SEL}   := "TRUE"               {c:M0.1}\n  {s:CYCLE}   := T#100MS\n  {s:SP_INT}  := "DATOS_TANQUE".SP         \n  {s:PV_IN}   := "DATOS_TANQUE".VARIABLESCA\n  {s:MAN}     := 0.0\n  {s:GAIN}    := 0.8\n  {s:TI}      := T#5S\n  {s:TD}      := T#300MS\n  {s:LMN_HLM} := 100.0\n  {s:LMN_LLM} := "DATOS_TANQUE".LMN_LLM\n  {s:LMN}     => "DATOS_TANQUE".SALIDAPID\n  {s:LMN_P}   => "DATOS_TANQUE".LMN_P\n  {s:LMN_I}   => "DATOS_TANQUE".LMN_I\n  {s:ER}      => "DATOS_TANQUE".ER'
           }
         },
         { type: 'table',
