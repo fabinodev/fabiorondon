@@ -93,7 +93,7 @@
     tableProse: (b) => {
       const tb = b.table;
       const led = (on) => `<span class="led${on ? ' on' : ''}" role="img" aria-label="${esc(t(on ? 'pp.ledOn' : 'pp.ledOff'))}"></span>`;
-      const head = tb.head.map((h, i) => `<th${i > 0 && i <= (tb.rows[0].leds || []).length + 1 ? ' class="c"' : ''}>${esc(tx(h))}</th>`).join('');
+      const head = tb.head.map((h, i) => `<th${i > 0 && i <= (tb.rows[0].leds || []).length + (tb.rows[0].code != null ? 1 : 0) ? ' class="c"' : ''}>${esc(tx(h))}</th>`).join('');
       const rows = tb.rows.map((r) => `<tr><td><strong>${esc(tx(r.label))}</strong></td>${(r.leds || []).map((l) => `<td class="c">${led(l)}</td>`).join('')}${r.code != null ? `<td class="c code">${esc(r.code)}</td>` : ''}${r.out != null ? `<td>${esc(tx(r.out))}</td>` : ''}</tr>`).join('');
       return `<div class="mx"><div class="tbl"><div class="tbl-s"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
         ${has(tb.legend) ? `<p>${esc(tx(tb.legend))}</p>` : ''}</div>
