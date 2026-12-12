@@ -70,17 +70,20 @@
         <figcaption data-site="name">Fabio Rondón</figcaption>
       </figure>
       <div class="hero-awl" role="img" data-i18n-attr="aria-label:awl.label" aria-label="Animación de un segmento de programa AWL ejecutándose línea a línea">
-        <div class="awl-head" aria-hidden="true"><span class="awl-ob">OB1: "Main Program Sweep (Cycle)"</span><span data-i18n="awl.segment">Segm. 1</span></div>
-        <div class="awl-code" aria-hidden="true">
-          <div class="awl-ln" style="animation-delay:0.0s"><span class="awl-n">1</span><span class="awl-op">U(</span><span></span><span class="awl-c"></span></div>
-          <div class="awl-ln" style="animation-delay:0.6s"><span class="awl-n">2</span><span class="awl-op">O</span><span>E 0.0</span><span class="awl-c" data-i18n="awl.c1">// Marcha</span></div>
-          <div class="awl-ln" style="animation-delay:1.2s"><span class="awl-n">3</span><span class="awl-op">O</span><span>A 4.0</span><span class="awl-c" data-i18n="awl.c2">// Autorretención</span></div>
-          <div class="awl-ln" style="animation-delay:1.8s"><span class="awl-n">4</span><span class="awl-op">)</span><span></span><span class="awl-c"></span></div>
-          <div class="awl-ln" style="animation-delay:2.4s"><span class="awl-n">5</span><span class="awl-op">UN</span><span>E 0.1</span><span class="awl-c" data-i18n="awl.c3">// Paro</span></div>
-          <div class="awl-ln" style="animation-delay:3.0s"><span class="awl-n">6</span><span class="awl-op">UN</span><span>E 0.2</span><span class="awl-c" data-i18n="awl.c4">// Térmico OK</span></div>
-          <div class="awl-ln" style="animation-delay:3.6s"><span class="awl-n">7</span><span class="awl-op">=</span><span>A 4.0</span><span class="awl-c" data-i18n="awl.c5">// Motor cinta</span></div>
+        <div class="awl-head" aria-hidden="true"><span class="awl-ob">OB1: "Main" [Main Program Cycle]</span><span class="awl-cpu"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 1.5v2.5M10 1.5v2.5M6 12v2.5M10 12v2.5M1.5 6h2.5M1.5 10h2.5M12 6h2.5M12 10h2.5"/></svg>S7-1200 / S7-300</span></div>
+        <div class="awl-body" aria-hidden="true">
+          <div class="awl-seg"><b data-i18n="awl.segment">Segmento 1: Marcha y autorretención - Motor cinta</b><span data-i18n="awl.lang">Lenguaje: AWL (STL) | Bloque de Organización</span></div>
+          <div class="awl-code">
+            <div class="awl-ln" style="animation-delay:0.0s"><span class="awl-n">1</span><span class="awl-op">U(</span><span></span><span class="awl-c"></span></div>
+            <div class="awl-ln" style="animation-delay:0.6s"><span class="awl-n">2</span><span class="awl-op">O</span><span>I 0.0</span><span class="awl-c" data-i18n="awl.c1">// Pulsador Marcha (NA)</span></div>
+            <div class="awl-ln" style="animation-delay:1.2s"><span class="awl-n">3</span><span class="awl-op">O</span><span>Q 4.0</span><span class="awl-c" data-i18n="awl.c2">// Autorretención motor</span></div>
+            <div class="awl-ln" style="animation-delay:1.8s"><span class="awl-n">4</span><span class="awl-op">)</span><span></span><span class="awl-c"></span></div>
+            <div class="awl-ln" style="animation-delay:2.4s"><span class="awl-n">5</span><span class="awl-op">U</span><span>I 0.1</span><span class="awl-c" data-i18n="awl.c3">// Pulsador Paro (NC)</span></div>
+            <div class="awl-ln" style="animation-delay:3.0s"><span class="awl-n">6</span><span class="awl-op">U</span><span>I 0.2</span><span class="awl-c" data-i18n="awl.c4">// Relé térmico OK (NC)</span></div>
+            <div class="awl-ln" style="animation-delay:3.6s"><span class="awl-n">7</span><span class="awl-op">=</span><span>Q 4.0</span><span class="awl-c" data-i18n="awl.c5">// Motor cinta transportadora</span></div>
+          </div>
         </div>
-        <div class="awl-foot" aria-hidden="true"><span><span data-i18n="awl.cycle">CICLO</span> <b>12 ms</b></span><span class="awl-q">A 4.0<span class="awl-out"></span></span></div>
+        <div class="awl-foot" aria-hidden="true"><span class="awl-cpu"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 1.5v2.5M10 1.5v2.5M6 12v2.5M10 12v2.5M1.5 6h2.5M1.5 10h2.5M12 6h2.5M12 10h2.5"/></svg>OB1_PREV_CYCLE: <b>12 ms</b></span><span class="awl-q">Q 4.0<span class="awl-out"></span></span></div>
       </div>
     </div>
   </div>
