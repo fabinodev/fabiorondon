@@ -39,11 +39,39 @@
     if (v.kind === 'vimeo') return `<iframe src="https://player.vimeo.com/video/${v.id}?autoplay=1" title="${title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     return `<video src="${esc(v.src)}" ${p.videoPoster ? `poster="${esc(p.videoPoster)}"` : ''} controls autoplay playsinline preload="metadata"></video>`;
   }
+  /* Animación KOP ilustrativa (para proyectos sin vídeo): un segmento que se "escribe" */
+  function ladderSVG() {
+    let i = 0;
+    const d = () => `style="--i:${i++}"`;
+    const wire = (x1, y1, x2, y2) => `<path class="lw" ${d()} pathLength="1" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+    const no = (x, y, lab) => `<g class="le" ${d()}><path d="M${x} ${y - 16}v32M${x + 16} ${y - 16}v32"/><text x="${x + 8}" y="${y - 26}">${lab}</text></g>`;
+    const nc = (x, y, lab) => `<g class="le" ${d()}><path d="M${x} ${y - 16}v32M${x + 16} ${y - 16}v32M${x - 3} ${y + 14}L${x + 19} ${y - 14}"/><text x="${x + 8}" y="${y - 26}">${lab}</text></g>`;
+    const coil = (x, y, lab) => `<g class="le lc" ${d()}><path d="M${x + 6} ${y - 16}a22 22 0 0 0 0 32M${x + 26} ${y - 16}a22 22 0 0 1 0 32"/><text x="${x + 16}" y="${y - 26}">${lab}</text></g>`;
+    const seg = (y, lab) => `<text class="ls" ${d()} x="76" y="${y}">${lab}</text>`;
+    const s1 = t('pp.network', { n: 1 }), s2 = t('pp.network', { n: 2 });
+    const parts = [
+      `<path class="lr" d="M60 40V420M740 40V420"/>`,
+      seg(70, s1),
+      wire(60, 120, 170, 120), no(170, 120, 'I 0.0'), wire(186, 120, 330, 120),
+      wire(110, 120, 110, 200), wire(110, 200, 170, 200), no(170, 200, 'Q 4.0'), wire(186, 200, 260, 200), wire(260, 200, 260, 120),
+      nc(330, 120, 'I 0.1'), wire(346, 120, 470, 120), nc(470, 120, 'I 0.2'), wire(486, 120, 620, 120),
+      coil(620, 120, 'Q 4.0'), wire(652, 120, 740, 120),
+      seg(280, s2),
+      wire(60, 340, 170, 340), no(170, 340, 'Q 4.0'), wire(186, 340, 330, 340), nc(330, 340, 'I 0.3'), wire(346, 340, 620, 340),
+      coil(620, 340, 'Q 4.1'), wire(652, 340, 740, 340)
+    ];
+    return `<svg class="ladder" viewBox="0 0 800 450" role="img" aria-label="${esc(t('pp.ladderLabel'))}" style="--n:${i}">${parts.join('')}</svg>`;
+  }
+
   function videoSection() {
     const v = parseVideo(p.video);
     const yt = v && v.kind === 'youtube';
     const poster = yt ? `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg` : p.videoPoster;
     const fallback = yt ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"` : '';
+    if (!v && p.ladder) {
+      return `<section class="video" aria-label="${esc(t('pp.ladderLabel'))}"><div class="wrap">
+        <div class="frame lad">${ladderSVG()}<span class="tl">${esc(t('pp.ladderTag'))}</span></div></div></section>`;
+    }
     return `<section class="video" aria-label="${esc(t('pp.video'))}"><div class="wrap">
       <div class="frame" id="frame">
         ${poster ? `<img class="poster" src="${esc(poster)}" alt="" loading="lazy" decoding="async"${fallback}>` : ''}
@@ -67,7 +95,8 @@
     return `<section class="hero"><div class="wrap hero-grid"><div class="hero-main">
       <div class="hero-meta"><span>${esc(kicker)}</span>${status}</div>
       <div><h1>${esc(tx(p.title))}${has(p.titleTail) ? ` <span>${esc(tx(p.titleTail))}</span>` : ''}</h1>
-        ${has(lead) ? `<p class="lead">${fmt(lead)}</p>` : ''}</div>
+        ${has(lead) ? `<p class="lead">${fmt(lead)}</p>` : ''}
+        ${has(p.note) ? `<p class="note">${fmt(p.note)}</p>` : ''}</div>
       ${badges ? `<div class="badges">${badges}</div>` : ''}
     </div></div></section>`;
   }
@@ -149,6 +178,7 @@
     galleryItems = [];
     const chaps = (p.chapters || []).filter((c) => c && c.id);
     if (!chaps.length) {
+      if (p.body === false) return '';
       return `<div class="body solo"><div class="wrap layout"><div class="todo">${esc(t('pp.todo'))}</div></div></div>`;
     }
     const toc = chaps.filter((c) => has(c.toc));

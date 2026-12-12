@@ -239,3 +239,17 @@ button.play:hover{background:rgba(255,255,255,.18);transform:scale(1.04)}
 .nf .hero-main{align-items:flex-start}
 .nf a{text-decoration:none;font-family:var(--mono);font-size:.85rem;padding:12px 18px;border-radius:8px;background:var(--ink);color:var(--on-ink)}
 .guard+.prose,.pipe+.prose{margin-top:24px}.prose+.pipe{margin-top:12px}
+/* Animación KOP ilustrativa (proyectos sin vídeo) */
+.hero .note{margin-top:14px;font-family:var(--mono);font-size:.78rem;color:var(--g-dk);display:flex;gap:8px;align-items:center}
+.hero .note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);flex:none}
+.frame.lad .ladder{position:relative;width:100%;height:100%;fill:none;stroke:#C9CDD3;stroke-width:2.4;stroke-linecap:round}
+.ladder text{fill:#8B93A1;stroke:none;font-family:var(--mono);font-size:15px;text-anchor:middle}
+.ladder .ls{fill:var(--g-hi);text-anchor:start;font-size:13px}
+.ladder .lr{stroke:#6B7280;stroke-width:3}
+.ladder .lw{stroke-dasharray:1;animation:ld-draw 9s calc(var(--i)*.22s) infinite both}
+.ladder .le,.ladder .ls{animation:ld-fade 9s calc(var(--i)*.22s) infinite both}
+.ladder .lc path{animation:ld-coil 9s calc(var(--i)*.22s) infinite both}
+@keyframes ld-draw{0%{stroke-dashoffset:1;opacity:1}4%{stroke-dashoffset:0}78%{stroke-dashoffset:0;opacity:1}88%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ld-fade{0%{opacity:0}3%,78%{opacity:1}88%,100%{opacity:0}}
+@keyframes ld-coil{0%,30%{stroke:#C9CDD3}34%,78%{stroke:var(--g-hi);filter:drop-shadow(0 0 4px var(--g-hi))}88%,100%{stroke:#C9CDD3}}
+@media (prefers-reduced-motion:reduce){.ladder .lw,.ladder .le,.ladder .ls,.ladder .lc path{animation:none}}

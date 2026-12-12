@@ -95,11 +95,14 @@ window.PROJECTS = [
     category: 'plc',
     code: 'ST-05',
     led: '#F59E0B',
-    title: { es: 'Máquina llenadora de botellas', en: 'Bottle filling machine' },
+    title: { es: 'Sistema automatizado de agitación, calentamiento y llenado en caliente de botellas', en: 'Automated stirring, heating and hot-filling system for bottles' },
     summary: {
-      es: 'Automatización de una llenadora con su documentación técnica.',
-      en: 'Automation of a filling machine with its technical documentation.'
+      es: 'Preparación por lotes de 100 L de néctar de mango: lo calienta a 85 ± 2 °C en un tanque encamisado con agitación y lo mantiene recirculando para que no se enfríe en la tubería. Después lo envasa en caliente (hot fill), botella a botella, sobre una cinta transportadora, a unas 10 botellas por minuto.',
+      en: 'Batch preparation of 100 L of mango nectar: it heats it to 85 ± 2 °C in a jacketed, stirred tank and keeps it recirculating so it does not cool down in the pipework. It is then hot-filled (hot fill), bottle by bottle, on a conveyor belt, at about 10 bottles per minute.'
     },
+    note: { es: 'Este proyecto es el proyecto final del curso ELEM0110.', en: 'This project is the final project of the ELEM0110 course.' },
+    ladder: true,
+    body: false,
     tags: '[PLC] · DOC',
     thumbPlaceholder: { es: '[VÍDEO / ESQUEMA]', en: '[VIDEO / SCHEMATIC]' }
   },
@@ -111,9 +114,11 @@ window.PROJECTS = [
     led: '#16A34A',
     title: { es: 'Fabricación automatizada de resortes', en: 'Automated spring manufacturing' },
     summary: {
-      es: 'Proyecto de tesis: proceso manual llevado a S7-1200 con GRAFCET y HMI/SCADA.',
-      en: 'Thesis project: a manual process moved to an S7-1200 with GRAFCET and HMI/SCADA.'
+      es: 'Máquina automatizada de fabricación de resortes. Unos rodillos introducen la punta del alambre en una pinza de muelle montada en el mandril; luego el mandril gira con un servo, mientras un segundo servo, lo desplaza sobre un carro, de modo que las espiras se forman con un paso uniforme. Al completar el número de vueltas programado, un cilindro neumático corta el alambre, la pinza se abre, un expulsor deja caer el resorte a la caja, un sensor lo detecta y el ciclo se reinicia.',
+      en: 'Automated spring-making machine. Rollers feed the tip of the wire into a collet mounted on the mandrel; the mandrel is then rotated by a servo while a second servo moves it along a carriage, so the coils are formed with a uniform pitch. Once the programmed number of turns is reached, a pneumatic cylinder cuts the wire, the collet opens, an ejector drops the spring into the box, a sensor detects it and the cycle restarts.'
     },
+    ladder: true,
+    body: false,
     tags: 'S7-1200 · GRAFCET',
     thumbPlaceholder: { es: '[CAPTURA HMI / SCADA]', en: '[HMI / SCADA SCREENSHOT]' }
   }
