@@ -1,0 +1,113 @@
+/* =====================================================================
+   ESTILOS BASE — variables, tema claro/oscuro y elementos comunes
+   Variables de diseño arriba: cambia un color aquí y cambia en todo el sitio.
+   ===================================================================== */
+:root {
+  --ink: #0B0D10;
+  --ink-2: #3F4651;
+  --muted: #5A6370;
+  --muted-2: #8A929D;   /* solo texto grande (≥ 24 px) */
+  --bg: #F3F4F6;
+  --panel: #FFFFFF;
+  --panel-2: #E9ECEF;
+  --panel-3: #EEF0F3;
+  --line: #E2E5EA;
+  --line-2: #D3D7DE;
+  --green: #16A34A;
+  --green-ink: #15803D;
+  --green-bright: #10B981;
+  --green-deep: #052E16;
+  --green-deep-2: #14532D;
+  --amber-ink: #B45309;
+  --dark: #111418;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-xl: 14px;
+  --max: 1280px;
+  --gutter: 32px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --on-ink: #FFFFFF;     /* texto sobre botones negros */
+  --ink-hover: #222831;
+  --text-2: #4B5563;     /* párrafos de "Sobre mí" */
+  --awl-bg: #DDE1E6; --awl-line: #C5CBD3; --awl-dim: #4B5563; --awl-led: #A9B1BB;
+  --row-line: #DDE1E6;
+  --mint: #DCFCE7; --mint-line: #86EFAC; --mint-ink: #14532D; --mint-line-2: #BBF7D0; --mint-ink-2: #052E16;
+  --chip: #F7F8F9;
+  --diagram: #A3AAB4;    /* esquemas decorativos de las miniaturas */
+  --empty-bg: #FAFBFC; --empty-line: #C4C9D1;
+  --shadow: rgba(15, 23, 42, .35);
+  color-scheme: light;
+}
+
+/* ---------- MODO OSCURO ----------
+   Misma estética de panel HMI, en oscuro. Se activa con data-theme="dark"
+   en <html> (sistema o botón de la cabecera). Solo cambian variables. */
+:root[data-theme="dark"] {
+  --ink: #E6E9ED;
+  --ink-2: #C3C8CF;
+  --muted: #9AA3AE;
+  --muted-2: #7F8894;
+  --bg: #0D1013;
+  --panel: #161A1F;
+  --panel-2: #1F242A;
+  --panel-3: #1B2026;
+  --line: #272D34;
+  --line-2: #363D46;
+  --green: #22C55E;
+  --green-ink: #4ADE80;
+  --amber-ink: #FBBF24;
+  --dark: #07090B;
+  --on-ink: #0B0D10;
+  --ink-hover: #C9CED6;
+  --text-2: #B4BBC4;
+  --awl-bg: #1F242A; --awl-line: #363D46; --awl-dim: #A3ABB5; --awl-led: #4B5563;
+  --row-line: #272D34;
+  --mint: #0F2E1C; --mint-line: #166534; --mint-ink: #86EFAC; --mint-line-2: #166534; --mint-ink-2: #BBF7D0;
+  --chip: #1B2026;
+  --diagram: #5A6370;
+  --empty-bg: #12161A; --empty-line: #363D46;
+  --shadow: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+/* Botón de tema (cabecera) */
+.theme-btn { width: 32px; height: 30px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--panel); color: var(--muted); display: grid; place-items: center; padding: 0; }
+.theme-btn:hover { color: var(--ink); border-color: var(--line-2); }
+.theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+img, video, iframe { max-width: 100%; display: block; }
+a { color: var(--ink); }
+a:hover { color: var(--green-ink); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted-2); }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--green-ink); outline-offset: 3px; border-radius: 4px; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--ink); color: var(--on-ink); padding: 10px 14px; border-radius: var(--r-sm); font-family: var(--mono); font-size: 12px; text-decoration: none; }
+.skip:focus { top: 12px; color: var(--on-ink); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.label { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+.led { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
+
+
+/* Selector de idioma */
+.lang { display: flex; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
+.lang button { border: 0; background: var(--panel); color: var(--muted); padding: 7px 10px; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+
+/* Movimiento reducido: sin animaciones ni desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card:hover, .card:focus-visible, .shot:hover { transform: none; }
+}
