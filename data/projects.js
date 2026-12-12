@@ -9,6 +9,9 @@
      - Si un campo falta o está vacío, su sección se oculta sola.
      - Orden: el mismo en que aparecen aquí. Se agrupan de 4 en 4 (2×2).
    · Página de detalle: proyecto.html?id=<id>
+     Con  detail: true  se carga además data/projects/<id>.js, donde va el
+     contenido largo (capítulos, tablas, secuencias…). Sin ese archivo, la
+     página muestra cabecera, vídeo y un espacio reservado para la descripción.
    ===================================================================== */
 
 window.CATEGORIES = [
@@ -26,56 +29,16 @@ window.PROJECTS = [
     category: 'plc',
     code: 'ST-01',
     led: '#16A34A',
-    status: { es: 'FUNCIONANDO EN SIMULACIÓN', en: 'RUNNING IN SIMULATION' },
     title: { es: 'Clasificación automática de cajas', en: 'Automatic box sorting' },
     summary: {
       es: 'S7-300 (CPU 315-2 PN/DP) programado en KOP y simulado en Factory I/O.',
       en: 'S7-300 (CPU 315-2 PN/DP) programmed in LAD and simulated in Factory I/O.'
     },
-    intro: {
-      es: 'Sistema de clasificación en Factory I/O controlado por un autómata S7-300 y programado en KOP.',
-      en: 'Sorting system in Factory I/O controlled by an S7-300 PLC and programmed in LAD.'
-    },
     tags: 'S7-300 · KOP',
+    detail: true,                                // tiene página detallada en data/projects/clasificacion-cajas.js
     thumb: '',                                   // imagen de la tarjeta, p. ej. 'assets/img/cajas.jpg'
     thumbPlaceholder: { es: '[VÍDEO · FACTORY I/O]', en: '[VIDEO · FACTORY I/O]' },
     video: 'https://youtu.be/uB2QaSMXvVo',       // 'assets/video/cajas.mp4' o URL de YouTube / Vimeo
-    videoPoster: '',                             // imagen previa para MP4 (opcional)
-    videoLabel: { es: '● REC · FACTORY I/O', en: '● REC · FACTORY I/O' },
-    videoPlaceholder: { es: '[VÍDEO DEL PROYECTO · 00:00]', en: '[PROJECT VIDEO · 00:00]' },
-    specs: {
-      plc:        'S7-300\nCPU 315-2 PN/DP',
-      software:   'SIMATIC Manager',
-      language:   { es: 'KOP (Ladder)', en: 'LAD (Ladder)' },
-      simulation: 'Factory I/O',
-      yearRole:   { es: '[Año]\n[Individual]', en: '[Year]\n[Individual]' }
-    },
-    challenge: {
-      es: '[Describe el proceso: qué llega por la cinta, con qué criterio se clasifican las cajas y qué condiciones debía cumplir el sistema.]',
-      en: '[Describe the process: what arrives on the conveyor, how the boxes are sorted and which conditions the system had to meet.]'
-    },
-    solution: {
-      es: 'Programé el S7-300 en KOP con SIMATIC Manager y validé el funcionamiento conectándolo a la escena de Factory I/O. [Cómo estructuraste el programa.]',
-      en: 'I programmed the S7-300 in LAD with SIMATIC Manager and validated it by connecting it to the Factory I/O scene. [How you structured the program.]'
-    },
-    keyDecision: {
-      es: '[DECISIÓN CLAVE] — Una decisión técnica y por qué la tomaste.',
-      en: '[KEY DECISION] — One technical decision and why you made it.'
-    },
-    gallery: [
-      // { src: 'assets/img/cajas-escena.jpg', alt: { es: '...', en: '...' } }
-      { src: '', placeholder: { es: '[ESCENA FACTORY I/O]', en: '[FACTORY I/O SCENE]' } },
-      { src: '', placeholder: { es: '[RED KOP]', en: '[LAD NETWORK]' } }
-    ],
-    io: [
-      // { addr: 'E 0.0', type: 'DI', desc: { es: '...', en: '...' } }
-      { addr: '[E 0.0]', type: 'DI', desc: { es: '[Sensor …]', en: '[Sensor …]' } },
-      { addr: '[A 0.0]', type: 'DO', desc: { es: '[Cinta …]',  en: '[Conveyor …]' } }
-    ],
-    result: {
-      es: '[Qué funciona, cómo lo probaste y qué mejorarías.]',
-      en: '[What works, how you tested it and what you would improve.]'
-    },
     pdf: ''                                      // 'assets/docs/clasificacion-cajas.pdf'
   },
 

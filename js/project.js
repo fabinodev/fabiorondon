@@ -1,15 +1,28 @@
 /* =====================================================================
    PLANTILLA DE PROYECTO:  proyecto.html?id=<id del proyecto>
-   Pinta la página desde data/projects.js. Si un campo falta o está
-   vacío, su sección no se muestra.
+   ---------------------------------------------------------------------
+   · Datos básicos (título, resumen, vídeo, LED…): data/projects.js
+   · Contenido largo opcional (capítulos): data/projects/<id>.js, si el
+     proyecto tiene  detail: true.  Sus campos sustituyen a los básicos.
+   Si un campo falta, su parte de la página no se muestra.
    ===================================================================== */
 (function () {
-  const { t, tx, has, esc, escBr } = window.APP;
+  const { t, tx, has, esc, site } = window.APP;
   const main = document.getElementById('main');
-  const id = new URLSearchParams(location.search).get('id');
-  const p = (window.PROJECTS || []).find((x) => x.id === id);
-  const cat = p && (window.CATEGORIES || []).find((c) => c.id === p.category);
+  const id = new URLSearchParams(location.search).get('id') || '';
+  const base = (window.PROJECTS || []).find((x) => x.id === id);
+  let p = null;          // proyecto combinado (básico + detalle)
   let videoStarted = false;
+
+  /* ---------- Formato de texto: **negrita**, *cursiva*, [[término|definición]] ---------- */
+  function fmt(v) {
+    return esc(tx(v))
+      .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<dfn tabindex="0" data-tip="$2">$1</dfn>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\n/g, '<br>');
+  }
+  const paras = (list) => (list || []).map((x) => `<p>${fmt(x)}</p>`).join('');
 
   /* ---------- Vídeo: MP4 local, YouTube o Vimeo ---------- */
   function parseVideo(src) {
@@ -28,105 +41,145 @@
   }
   function videoSection() {
     const v = parseVideo(p.video);
-    if (!v && !has(p.videoPlaceholder)) return '';
-    const poster = v && v.kind === 'youtube'
-      ? `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg` : p.videoPoster;
-    /* Fachada: el reproductor real solo se carga al pulsar (carga diferida) */
-    return `<section class="section wrap"><div class="video" id="video">
-      ${poster ? `<img class="poster" src="${esc(poster)}" alt="" loading="lazy" decoding="async"${v && v.kind === 'youtube' ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"` : ''}>` : ''}
-      <button type="button" class="play-big" id="play" aria-label="${esc(t('project.play'))}" ${v ? '' : 'disabled'}>
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"></path></svg></button>
-      ${has(p.videoLabel) ? `<span class="rec">${esc(tx(p.videoLabel))}</span>` : ''}
-      ${!v && has(p.videoPlaceholder) ? `<span class="vlabel">${esc(tx(p.videoPlaceholder))}</span>` : ''}
-    </div></section>`;
+    const yt = v && v.kind === 'youtube';
+    const poster = yt ? `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg` : p.videoPoster;
+    const fallback = yt ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"` : '';
+    return `<section class="video" aria-label="${esc(t('pp.video'))}"><div class="wrap">
+      <div class="frame" id="frame">
+        ${poster ? `<img class="poster" src="${esc(poster)}" alt="" loading="lazy" decoding="async"${fallback}>` : ''}
+        ${v
+          ? `<button type="button" class="play" id="play" aria-label="${esc(t('project.play'))}"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>`
+          : `<span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>`}
+        ${has(p.videoLabel) ? `<span class="tl">${esc(tx(p.videoLabel))}</span>` : ''}
+        ${v ? '' : `<span class="bl">${esc(has(p.videoPlaceholder) ? tx(p.videoPlaceholder) : t('pp.videoPending'))}</span>`}
+      </div></div></section>`;
   }
 
-  /* ---------- Ficha técnica ---------- */
-  const SPEC_ICONS = { plc: 'fbMini', software: 'fbMini', language: 'contact', simulation: 'fbMini', yearRole: 'grafcetStep' };
-  function specsBlock() {
-    const s = p.specs || {};
-    const keys = ['plc', 'software', 'language', 'simulation', 'yearRole'].filter((k) => has(s[k]));
-    if (!keys.length) return '';
-    return `<div class="specs">${keys.map((k) => `<div class="spec panel">
-      <p class="label">${SYM[SPEC_ICONS[k]]({ size: 14 })}${esc(t('spec.' + k))}</p>
-      <p class="v">${escBr(tx(s[k]))}</p></div>`).join('')}</div>`;
+  /* ---------- Héroe y ficha técnica ---------- */
+  function heroSection() {
+    const cat = (window.CATEGORIES || []).find((c) => c.id === p.category);
+    const kicker = has(p.kicker) ? tx(p.kicker) : t('pp.kicker', { cat: cat ? tx(cat.label) : '' });
+    const led = p.led || '#9CA3AF';
+    const status = has(p.status)
+      ? `<span class="status" style="--led:${esc(led)}">${esc(tx(p.status))}</span>` : '';
+    const lead = has(p.intro) ? p.intro : p.summary;
+    const badges = (p.badges || []).map((b) => `<span class="badge${b.accent ? ' ac' : ''}">${esc(tx(b.t))}</span>`).join('');
+    return `<section class="hero"><div class="wrap hero-grid"><div class="hero-main">
+      <div class="hero-meta"><span>${esc(kicker)}</span>${status}</div>
+      <div><h1>${esc(tx(p.title))}${has(p.titleTail) ? ` <span>${esc(tx(p.titleTail))}</span>` : ''}</h1>
+        ${has(lead) ? `<p class="lead">${fmt(lead)}</p>` : ''}</div>
+      ${badges ? `<div class="badges">${badges}</div>` : ''}
+    </div></div></section>`;
+  }
+  function specsSection() {
+    const specs = Array.isArray(p.specs) ? p.specs.filter((s) => has(s.v)) : [];
+    const h = p.highlight;
+    if (!specs.length && !(h && has(h.v))) return '';
+    return `<section class="specs" aria-label="${esc(t('pp.specs'))}"><div class="wrap"><div class="bento">
+      ${specs.map((s) => `<div class="tile"><p class="k">${esc(tx(s.k))}</p><p class="v">${fmt(s.v)}</p></div>`).join('')}
+      ${h && has(h.v) ? `<div class="tile wide"><p class="k">${esc(tx(h.k))}</p><p class="v">${esc(tx(h.v))}</p>${has(h.x) ? `<p class="x">${esc(tx(h.x))}</p>` : ''}</div>` : ''}
+    </div></div></section>`;
   }
 
-  /* ---------- Reto / Solución ---------- */
-  function storyBlock() {
-    const parts = [];
-    if (has(p.challenge)) parts.push(`<div class="block panel"><p class="label">${esc(t('project.challenge'))}</p><p class="body">${escBr(tx(p.challenge))}</p></div>`);
-    if (has(p.solution) || has(p.keyDecision)) {
-      parts.push(`<div class="block panel"><p class="label">${esc(t('project.solution'))}</p>
-        ${has(p.solution) ? `<p class="body">${escBr(tx(p.solution))}</p>` : ''}
-        ${has(p.keyDecision) ? `<p class="decision">${SYM.fb('TON', { size: 30 })}<span>${escBr(tx(p.keyDecision))}</span></p>` : ''}</div>`);
-    }
-    return parts.length ? `<section class="section wrap"><div class="two">${parts.join('')}</div></section>` : '';
-  }
+  /* ---------- Bloques de los capítulos ---------- */
+  let galleryItems = [];
+  const BLOCKS = {
+    prose: (b) => `<div class="prose">${paras(b.items)}</div>`,
+    tldr: (b) => `<ol class="tldr">${b.items.map((i) => `<li><b>${esc(tx(i.t))}</b>${fmt(i.d)}</li>`).join('')}</ol>`,
+    cols: (b) => `<div class="cols"><div class="prose">${paras(b.prose)}</div>
+      ${b.panel ? `<aside class="panel"><h3>${esc(tx(b.panel.title))}</h3><ul class="check">${b.panel.items.map((i) => `<li>${fmt(i)}</li>`).join('')}</ul></aside>` : ''}</div>`,
+    pipe: (b) => `<ol class="pipe">${b.items.map((i) => `<li>${has(i.tag) ? `<span class="t">${esc(tx(i.tag))}</span>` : ''}<h3>${esc(tx(i.t))}</h3><p>${fmt(i.d)}</p></li>`).join('')}</ol>`,
+    route: (b) => `<div class="route">${has(b.label) ? `<p>${esc(tx(b.label))}</p>` : ''}<ol>${b.items.map((i) => `<li${i.key ? ' class="k"' : ''}>${esc(tx(i.t))}</li>`).join('')}</ol></div>`,
+    tableProse: (b) => {
+      const tb = b.table;
+      const led = (on) => `<span class="led${on ? ' on' : ''}" role="img" aria-label="${esc(t(on ? 'pp.ledOn' : 'pp.ledOff'))}"></span>`;
+      const head = tb.head.map((h, i) => `<th${i > 0 && i <= (tb.rows[0].leds || []).length + 1 ? ' class="c"' : ''}>${esc(tx(h))}</th>`).join('');
+      const rows = tb.rows.map((r) => `<tr><td><strong>${esc(tx(r.label))}</strong></td>${(r.leds || []).map((l) => `<td class="c">${led(l)}</td>`).join('')}${r.code != null ? `<td class="c code">${esc(r.code)}</td>` : ''}${r.out != null ? `<td>${esc(tx(r.out))}</td>` : ''}</tr>`).join('');
+      return `<div class="mx"><div class="tbl"><div class="tbl-s"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+        ${has(tb.legend) ? `<p>${esc(tx(tb.legend))}</p>` : ''}</div>
+        <div class="prose">${paras(b.prose)}</div></div>`;
+    },
+    register: (b) => {
+      const n = b.cells || 16;
+      const cells = Array.from({ length: n }, (_, i) => `<span class="cell${i === b.target ? ' tgt' : ''}" style="animation-delay:${(i * 0.35).toFixed(2)}s">${i}</span>`).join('');
+      return `<div class="reg"><div class="reg-h"><span class="clk">${esc(tx(b.left))}</span><span class="out">${esc(tx(b.right))}</span></div>
+        <div class="lane" aria-hidden="true">${cells}</div>
+        <div class="reg-f"><span>${fmt(b.note)}</span>${has(b.push) ? `<span class="push" aria-hidden="true">${esc(tx(b.push))}</span>` : ''}</div></div>`;
+    },
+    proseCode: (b) => {
+      const code = esc(tx(b.code.text)).replace(/\{([cks]):([^}]*)\}/g, '<span class="$1">$2</span>');
+      return `<div class="lg"><div class="prose">${paras(b.prose)}</div><pre aria-label="${esc(tx(b.code.label))}">${code}</pre></div>`;
+    },
+    chips: (b) => `<div class="chips">${b.groups.map((g) => `<div><h4>${esc(tx(g.h))}</h4><ul>${g.items.map((i) => `<li>${esc(tx(i))}</li>`).join('')}</ul></div>`).join('')}</div>`,
+    seq: (b) => `<div class="seq">${b.items.map((i) => `<article>${has(i.tag) ? `<span class="tag">${esc(tx(i.tag))}</span>` : ''}<h3>${esc(tx(i.t))}</h3><p>${fmt(i.d)}</p>
+      ${(i.steps || []).length ? `<ol class="steps">${i.steps.map((s) => `<li>${fmt(s)}</li>`).join('')}</ol>` : ''}</article>`).join('')}</div>`,
+    guard: (b) => `<div class="guard">${b.items.map((i) => `<div><h4>${esc(tx(i.t))}</h4><p>${fmt(i.d)}</p></div>`).join('')}</div>`,
+    gallery: (b) => {
+      const start = galleryItems.length;
+      const items = (b.items || []).filter((g) => g && (g.src || has(g.placeholder)));
+      galleryItems = galleryItems.concat(items);
+      return `<div class="gal">${items.map((g, k) => `<button type="button" class="shot" data-shot="${start + k}" aria-label="${esc(t('project.enlarge', { n: start + k + 1 }))}${has(g.alt) ? ': ' + esc(tx(g.alt)) : ''}">
+        ${g.src ? `<img src="${esc(g.thumb || g.src)}" alt="" loading="lazy" decoding="async">` : esc(tx(g.placeholder))}</button>`).join('')}</div>`;
+    },
+    io: (b) => `<div class="tbl"><div class="tbl-s"><table>
+      <caption class="visually-hidden">${esc(t('project.ioCaption'))}</caption>
+      <thead><tr><th>${esc(t('project.ioAddr'))}</th><th>${esc(t('project.ioType'))}</th><th>${esc(t('project.ioDesc'))}</th></tr></thead>
+      <tbody>${(b.rows || []).map((r) => `<tr><td class="code">${esc(r.addr)}</td><td>${esc(r.type)}</td><td>${fmt(r.desc)}</td></tr>`).join('')}</tbody></table></div></div>`
+  };
 
-  /* ---------- Galería ---------- */
-  const gallery = () => (p.gallery || []).filter((g) => g && (g.src || has(g.placeholder)));
-  function galleryBlock() {
-    const items = gallery();
-    if (!items.length) return '';
-    return `<section class="wrap bus-space" aria-labelledby="g-title">
-      <div class="g-head"><h2 id="g-title">${esc(t('project.gallery'))}</h2><span>${esc(t('project.galleryHint'))}</span></div>
-      <div class="gallery">${items.map((g, i) => `<button type="button" class="shot" data-shot="${i}" aria-label="${esc(t('project.enlarge', { n: i + 1 }))}${has(g.alt) ? ': ' + esc(tx(g.alt)) : ''}">
-        ${g.src ? `<img src="${esc(g.thumb || g.src)}" alt="" loading="lazy" decoding="async">` : esc(tx(g.placeholder))}</button>`).join('')}</div>
+  function chapter(c) {
+    const blocks = (c.blocks || []).map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : '')).join('');
+    return `<section class="chap" id="${esc(c.id)}">
+      <h2>${esc(tx(c.title))}</h2>
+      ${has(c.intro) ? `<p class="intro">${fmt(c.intro)}</p>` : ''}
+      ${blocks}
+      ${has(c.next) ? `<p class="next">${fmt(c.next)}</p>` : ''}
     </section>`;
   }
 
-  /* ---------- E/S y resultado ---------- */
-  function ioBlock() {
-    const rows = (p.io || []).filter((r) => r && (r.addr || has(r.desc)));
-    if (!rows.length) return '';
-    return `<div class="block panel"><p class="label" id="io-title">${esc(t('project.io'))}</p>
-      <div class="io-wrap" role="region" aria-labelledby="io-title" tabindex="0"><table class="io">
-        <caption class="visually-hidden">${esc(t('project.ioCaption'))}</caption>
-        <thead><tr><th scope="col">${esc(t('project.ioAddr'))}</th><th scope="col">${esc(t('project.ioType'))}</th><th scope="col">${esc(t('project.ioDesc'))}</th></tr></thead>
-        <tbody>${rows.map((r) => `<tr><td>${esc(r.addr)}</td><td>${esc(r.type)}</td><td>${esc(tx(r.desc))}</td></tr>`).join('')}</tbody>
-      </table></div></div>`;
+  function bodySection() {
+    galleryItems = [];
+    const chaps = (p.chapters || []).filter((c) => c && c.id);
+    if (!chaps.length) {
+      return `<div class="body solo"><div class="wrap layout"><div class="todo">${esc(t('pp.todo'))}</div></div></div>`;
+    }
+    const toc = chaps.filter((c) => has(c.toc));
+    return `<div class="body"><div class="wrap layout">
+      <div class="flow" id="flow">${chaps.map(chapter).join('')}</div>
+      ${toc.length ? `<aside class="side"><nav class="toc" aria-label="${esc(t('pp.tocLabel'))}"><h3>${esc(t('pp.toc'))}</h3>
+        <ol id="toc">${toc.map((c) => `<li><a href="#${esc(c.id)}">${esc(tx(c.toc))}</a></li>`).join('')}</ol></nav></aside>` : ''}
+    </div></div>`;
   }
-  function resultBlock() {
-    if (!has(p.result) && !p.pdf) return '';
-    return `<div class="block panel result"><div><p class="label">${esc(t('project.result'))}</p>
-      ${has(p.result) ? `<p class="body">${escBr(tx(p.result))}</p>` : ''}</div>
-      ${p.pdf ? `<a class="pdf" href="${esc(p.pdf)}" download>${esc(t('project.pdf'))}</a>` : ''}</div>`;
-  }
-  function bottomBlock() {
-    const a = ioBlock() + resultBlock();
-    return a ? `<section class="section wrap"><div class="two">${a}</div></section>` : '';
+
+  function ctaSection() {
+    const c = p.cta || {};
+    return `<section class="cta" id="contacto"><div class="wrap"><div class="cta-box">
+      <div><h2>${esc(has(c.title) ? tx(c.title) : t('pp.ctaTitle'))}</h2><p>${fmt(has(c.text) ? c.text : t('pp.ctaText'))}</p></div>
+      <div class="acts">
+        <a class="p" href="mailto:${esc(site.email || '')}">${esc(t('pp.contact'))}</a>
+        ${p.pdf ? `<a class="g" href="${esc(p.pdf)}" download>${esc(t('project.pdf'))}</a>` : ''}
+      </div></div></div></section>`;
   }
 
   function notFound() {
-    main.innerHTML = `<section class="wrap p-hero"><div class="panel notfound">
-      <p class="label">${SYM.contactNC({ size: 32 })}</p>
-      <h1>${esc(t('project.notFound'))}</h1>
-      <p class="lead" style="margin:0 auto 24px;color:var(--muted)">${esc(t('project.notFoundText'))}</p>
-      <a class="cta cta-dark" href="index.html#proyectos">${esc(t('footer.back'))}</a></div></section>`;
-    document.title = `${t('project.notFound')} — ${APP.site.name}`;
+    main.innerHTML = `<section class="hero nf"><div class="wrap hero-grid"><div class="hero-main">
+      <div><h1>${esc(t('project.notFound'))}</h1><p class="lead">${esc(t('project.notFoundText'))}</p></div>
+      <a href="index.html#proyectos">${esc(t('pp.footBack'))}</a></div></div></section>`;
+    document.getElementById('sec-links').innerHTML = '';
+    document.title = `${t('project.notFound')} | ${site.name}`;
   }
 
+  /* ---------- Pintar ---------- */
   function render() {
     if (!p) return notFound();
-    const status = has(p.status)
-      ? `<span class="p-status" style="color:var(--green-ink)"><span class="led" style="background:${esc(p.led)}" aria-hidden="true"></span>${esc(tx(p.status))}</span>`
-      : `<span class="p-status"><span class="led" style="background:${esc(p.led || '#9CA3AF')}" aria-hidden="true"></span></span>`;
-    main.innerHTML = `
-      <section class="wrap p-hero">
-        <div class="panel p-hero-box">
-          <div class="p-top"><span>${esc(tx(cat ? cat.label : ''))} / ${esc(p.code || '')}</span>${status}</div>
-          <h1>${esc(tx(p.title))}</h1>
-          ${has(p.intro) || has(p.summary) ? `<p class="lead">${escBr(tx(has(p.intro) ? p.intro : p.summary))}</p>` : ''}
-        </div>
-        ${specsBlock()}
-      </section>
-      ${videoSection()}
-      ${storyBlock()}
-      ${galleryBlock()}
-      ${bottomBlock()}`;
+    main.innerHTML = heroSection() + videoSection() + specsSection() + bodySection() + ctaSection();
 
-    const title = `${tx(p.title)} — ${APP.site.name}`;
+    /* Enlaces de sección en la cabecera (capítulos con "nav") */
+    document.getElementById('sec-links').innerHTML = (p.chapters || []).filter((c) => has(c.nav))
+      .map((c) => `<a class="sec" href="#${esc(c.id)}">${esc(tx(c.nav))}</a>`).join('');
+    document.getElementById('foot-tags').textContent = tx(p.footerTags || p.tags || '');
+
+    const title = `${tx(p.title)}${has(p.titleTail) ? ' ' + tx(p.titleTail).replace(/\.$/, '') : ''} | ${site.name}`;
     document.title = title;
     const desc = tx(p.summary);
     const set = (sel, val) => { const m = document.querySelector(sel); if (m && val) m.setAttribute('content', val); };
@@ -136,16 +189,53 @@
 
     const play = document.getElementById('play');
     if (play) play.addEventListener('click', startVideo);
-    if (videoStarted) startVideo();
     main.querySelectorAll('[data-shot]').forEach((b) => b.addEventListener('click', () => openLightbox(+b.dataset.shot, b)));
+    initScroll();
   }
 
   function startVideo() {
     const v = parseVideo(p.video);
-    const box = document.getElementById('video');
+    const box = document.getElementById('frame');
     if (!v || !box) return;
     videoStarted = true;
     box.innerHTML = videoEmbed(v);
+  }
+
+  /* ---------- Línea de proceso e índice: se encienden al hacer scroll ---------- */
+  let onScroll = null;
+  function initScroll() {
+    const flow = document.getElementById('flow');
+    const bar = document.getElementById('bar');
+    const chaps = flow ? [...flow.querySelectorAll('.chap')] : [];
+    const links = [...document.querySelectorAll('#toc a')];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const doc = document.documentElement;
+      bar.style.setProperty('--p', (doc.scrollTop / Math.max(1, doc.scrollHeight - vh)).toFixed(4));
+      if (!flow) return;
+      const r = flow.getBoundingClientRect();
+      flow.style.setProperty('--fp', Math.min(1, Math.max(0, (vh * 0.55 - r.top) / r.height)).toFixed(4));
+      let active = -1;
+      chaps.forEach((c, i) => {
+        const on = c.getBoundingClientRect().top < vh * 0.55;
+        c.classList.toggle('on', on);
+        if (on) active = i;
+      });
+      const activeId = active >= 0 ? chaps[active].id : null;
+      const ids = chaps.map((c) => c.id);
+      links.forEach((a) => {
+        const k = ids.indexOf(a.getAttribute('href').slice(1));
+        a.classList.toggle('act', chaps[k] && chaps[k].id === activeId);
+        a.classList.toggle('done', k > -1 && k < active);
+      });
+    };
+    if (onScroll) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+    onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   }
 
   /* ---------- Visor a pantalla completa ---------- */
@@ -153,31 +243,23 @@
   let lbIndex = 0;
   let lbOpener = null;
   function showShot() {
-    const items = gallery();
-    const g = items[lbIndex];
-    document.getElementById('lb-count').textContent = t('lightbox.count', { a: lbIndex + 1, b: items.length });
+    const g = galleryItems[lbIndex];
+    if (!g) return;
+    document.getElementById('lb-count').textContent = t('lightbox.count', { a: lbIndex + 1, b: galleryItems.length });
     document.getElementById('lb-figure').innerHTML = g.src
       ? `<img src="${esc(g.src)}" alt="${esc(tx(g.alt))}">${has(g.alt) ? `<figcaption>${esc(tx(g.alt))}</figcaption>` : ''}`
       : `<div class="lb-ph">${esc(tx(g.placeholder))}</div>`;
-    const single = items.length < 2;
+    const single = galleryItems.length < 2;
     document.getElementById('lb-prev').hidden = single;
     document.getElementById('lb-next').hidden = single;
   }
   function openLightbox(i, opener) {
-    lbIndex = i;
-    lbOpener = opener;
-    showShot();
+    lbIndex = i; lbOpener = opener; showShot();
     if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
     document.getElementById('lb-close').focus();
   }
-  function step(d) {
-    const n = gallery().length;
-    lbIndex = (lbIndex + d + n) % n;
-    showShot();
-  }
-  function closeLightbox() {
-    if (lb.open) lb.close ? lb.close() : lb.removeAttribute('open');
-  }
+  const step = (d) => { const n = galleryItems.length; lbIndex = (lbIndex + d + n) % n; showShot(); };
+  const closeLightbox = () => { if (lb.open) { if (lb.close) lb.close(); else lb.removeAttribute('open'); } };
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   document.getElementById('lb-prev').addEventListener('click', () => step(-1));
   document.getElementById('lb-next').addEventListener('click', () => step(1));
@@ -187,9 +269,7 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
   });
-  /* Clic en el fondo oscuro → cerrar */
   lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox(); });
-  /* Deslizamiento táctil en el visor */
   let x0 = null;
   lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', (e) => {
@@ -199,15 +279,35 @@
     x0 = null;
   });
 
-  window.APP.init();
-  render();
-  document.addEventListener('langchange', () => {
-    /* Si el vídeo ya se está reproduciendo, se conserva sin reiniciarlo */
-    const playing = videoStarted && document.getElementById('video');
-    if (playing) videoStarted = false;
+  /* ---------- Arranque: carga el detalle (si existe) y pinta ---------- */
+  function start() {
+    const detail = (window.PROJECT_DETAILS || {})[id];
+    p = base ? { ...base, ...(detail || {}) } : null;
     render();
-    const box = document.getElementById('video');
-    if (playing && box) { box.replaceWith(playing); videoStarted = true; }
+    /* Si la URL trae #capítulo, saltar a él una vez pintado */
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  }
+
+  window.APP.init();
+  if (base && base.detail && /^[\w-]+$/.test(id)) {
+    const s = document.createElement('script');
+    s.src = `data/projects/${id}.js`;
+    s.onload = start;
+    s.onerror = start;
+    document.head.appendChild(s);
+  } else {
+    start();
+  }
+
+  document.addEventListener('langchange', () => {
+    if (!p) return render();
+    /* Si el vídeo ya se está reproduciendo, se conserva sin reiniciarlo */
+    const playing = videoStarted && document.getElementById('frame');
+    const y = window.scrollY;
+    render();
+    const box = document.getElementById('frame');
+    if (playing && box) box.replaceWith(playing);
+    window.scrollTo(0, y);
     if (lb.open) showShot();
   });
 })();

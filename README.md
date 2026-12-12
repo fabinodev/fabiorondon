@@ -12,6 +12,8 @@ Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona 
 ├── favicon.svg           Puerta AND (IEC 60617)
 ├── data/
 │   ├── projects.js       ← CATEGORÍAS Y PROYECTOS (el archivo que más vas a tocar)
+│   ├── projects/         ← Página completa de cada proyecto (un archivo por proyecto)
+│   │   └── clasificacion-cajas.js
 │   ├── profile.js        ← FORMACIÓN y HERRAMIENTAS
 │   └── site.js           ← Nombre, correo, LinkedIn, CV, foto
 ├── js/
@@ -20,7 +22,10 @@ Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona 
 │   ├── common.js         Idioma, traducciones, copiar correo
 │   ├── home.js           Lógica de la página de inicio
 │   └── project.js        Lógica de la plantilla de proyecto y del visor de imágenes
-├── css/styles.css        Estilos (colores y medidas en variables al principio)
+├── css/
+│   ├── base.css          Colores (claro y oscuro), tipografías y estilos comunes
+│   ├── styles.css        Página de inicio y 404
+│   └── project.css       Página de proyecto
 ├── assets/
 │   ├── img/  video/  docs/  cv/   Tus archivos
 │   └── og-image.png      Imagen al compartir el enlace en redes
@@ -29,7 +34,7 @@ Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona 
 
 ## Añadir un proyecto
 
-Abre `data/projects.js`, copia un bloque de `PROJECTS` y cambia los datos. Nada más.
+Abre `data/projects.js`, copia un bloque de `PROJECTS` y cambia los datos. Esto crea la tarjeta del inicio y una página de proyecto básica (título, vídeo y un aviso de "descripción en preparación").
 
 ```js
 {
@@ -37,19 +42,13 @@ Abre `data/projects.js`, copia un bloque de `PROJECTS` y cambia los datos. Nada 
   category: 'plc',                // id de una categoría
   code: 'ST-05',
   led: '#16A34A',                 // verde funcionando · '#F59E0B' en curso · '#9CA3AF' pendiente
-  status: { es: 'FUNCIONANDO', en: 'RUNNING' },
   title:   { es: '...', en: '...' },
-  summary: { es: '...', en: '...' },   // texto de la tarjeta
-  intro:   { es: '...', en: '...' },   // texto bajo el título en la página (si falta, usa summary)
+  summary: { es: '...', en: '...' },   // texto de la tarjeta (y de la cabecera si no hay detalle)
   tags: 'S7-1200 · KOP',
   thumb: 'assets/img/mi-proyecto.jpg',
   video: 'https://youtu.be/XXXXXXXX',
-  specs: { plc: '...', software: '...', language: {es,en}, simulation: '...', yearRole: {es,en} },
-  challenge: {es,en}, solution: {es,en}, keyDecision: {es,en},
-  gallery: [ { src: 'assets/img/foto1.jpg', alt: { es: '...', en: '...' } } ],
-  io: [ { addr: 'E 0.0', type: 'DI', desc: { es: '...', en: '...' } } ],
-  result: {es,en},
-  pdf: 'assets/docs/mi-proyecto.pdf'
+  detail: true,                   // true = carga data/projects/mi-proyecto.js
+  pdf: ''                         // ruta a un PDF; vacío = el botón no aparece
 }
 ```
 
@@ -58,6 +57,19 @@ Abre `data/projects.js`, copia un bloque de `PROJECTS` y cambia los datos. Nada 
 - **Si un campo falta o está vacío, su sección se oculta sola.**
 - Las tarjetas van de 4 en 4 (2×2). Desde el 5.º proyecto aparece otra página a la derecha (flechas ← →, puntos o deslizando con el dedo).
 - El contador "PROYECTOS PLC" del inicio se calcula solo.
+
+### Página completa de un proyecto
+
+Con `detail: true`, crea `data/projects/<id>.js` copiando `data/projects/clasificacion-cajas.js`. Campos principales:
+
+- `kicker`, `status`, `titleTail` (parte del título en gris), `intro`, `badges: [{ t, accent }]`, `videoLabel`.
+- `specs: [{ k, v }]` (fichas técnicas) y `highlight: { k, v, x }` (la ficha verde ancha).
+- `chapters: [{ id, nav, toc, title, lead, blocks: [...] }]`: los capítulos con su índice lateral.
+- `cta: { title, text }` y `footerTags`.
+
+Tipos de bloque dentro de un capítulo: `prose`, `tldr`, `cols`, `pipe`, `route`, `tableProse`, `register`, `proseCode`, `chips`, `seq`, `guard`, `gallery`, `io`. El archivo de cajas tiene un ejemplo de casi todos.
+
+Formato de texto: `**negrita**`, `*cursiva*` y `[[término|definición]]` (muestra la definición al pasar el ratón).
 
 ## Añadir formación o herramientas
 
@@ -93,8 +105,8 @@ Una categoría sin proyectos muestra el estado "Próximamente".
   - un MP4 propio: `'assets/video/cajas.mp4'` (y opcionalmente `videoPoster: 'assets/img/cajas.jpg'`),
   - un enlace de YouTube (`https://youtu.be/...` o `https://www.youtube.com/watch?v=...`),
   - un enlace de Vimeo (`https://vimeo.com/123456`).
-  El reproductor solo se carga al pulsar ▶. Sin vídeo se muestra el espacio reservado con el texto de `videoPlaceholder`.
-- **Galería:** `gallery: [{ src, alt }]`. Las imágenes se abren a pantalla completa (flechas, Esc, deslizar). Si `src` está vacío se muestra el `placeholder`.
+  El reproductor solo se carga al pulsar ▶. Sin vídeo se muestra un espacio reservado.
+- **Galería:** bloque `gallery` dentro de un capítulo, con `items: [{ src, alt }]`. Las imágenes se abren a pantalla completa (flechas, Esc, deslizar).
 - **Tu foto, CV, correo y LinkedIn:** en `data/site.js`. Sube el CV como `assets/cv/cv.pdf`.
 
 Consejo: imágenes en `.jpg` o `.webp` de unos 1600 px de ancho como máximo. Los vídeos largos mejor en YouTube.
