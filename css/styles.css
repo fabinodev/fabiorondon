@@ -226,3 +226,11 @@
   .tool { padding: 22px; }
 }
 
+
+/* Tarjetas sin imagen: el esquema se anima solo, en bucle (contacto se cierra, bobina/salida se activa, señal recorre) */
+.thumb .diagram.live .sym-bridge { animation: live-on 3.2s steps(1, end) infinite; }
+.thumb .diagram.live .sym-coil { animation: live-coil 3.2s steps(1, end) infinite; }
+.thumb .diagram.live .sym-flow { animation: live-flow 3.2s linear infinite; }
+@keyframes live-on { 0%, 25% { opacity: 0; } 26%, 90% { opacity: 1; } 91%, 100% { opacity: 0; } }
+@keyframes live-coil { 0%, 40% { stroke: currentColor; } 41%, 90% { stroke: var(--green); } 91%, 100% { stroke: currentColor; } }
+@keyframes live-flow { 0%, 30% { opacity: 0; stroke-dashoffset: 240; } 31% { opacity: 1; stroke-dashoffset: 240; } 90% { opacity: 1; stroke-dashoffset: 0; } 91%, 100% { opacity: 0; } }

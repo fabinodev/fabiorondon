@@ -103,15 +103,14 @@ window.PROJECTS = [
     note: { es: 'Este proyecto es el proyecto final del curso ELEM0110.', en: 'This project is the final project of the ELEM0110 course.' },
     ladder: true,
     body: false,
-    tags: 'S7-1200 · KOP · AWL',
-    thumbPlaceholder: { es: '[VÍDEO / ESQUEMA]', en: '[VIDEO / SCHEMATIC]' }
+    tags: 'S7-1200 · KOP · AWL'
   },
 
   {
     id: 'fabricacion-resortes',
     category: 'plc',
     code: 'ST-06',
-    led: '#16A34A',
+    led: '#F59E0B',
     title: { es: 'Fabricación automatizada de resortes', en: 'Automated spring manufacturing' },
     summary: {
       es: 'Máquina automatizada de fabricación de resortes. Unos rodillos introducen la punta del alambre en una pinza de muelle montada en el mandril; luego el mandril gira con un servo, mientras un segundo servo, lo desplaza sobre un carro, de modo que las espiras se forman con un paso uniforme. Al completar el número de vueltas programado, un cilindro neumático corta el alambre, la pinza se abre, un expulsor deja caer el resorte a la caja, un sensor lo detecta y el ciclo se reinicia.',
@@ -120,6 +119,5 @@ window.PROJECTS = [
     ladder: true,
     body: false,
     tags: 'S7-1200 · KOP · AWL',
-    thumbPlaceholder: { es: '[CAPTURA HMI / SCADA]', en: '[HMI / SCADA SCREENSHOT]' }
   }
 ];

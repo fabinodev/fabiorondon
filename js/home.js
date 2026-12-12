@@ -4,7 +4,7 @@
    todo sale de data/projects.js y data/site.js.
    ===================================================================== */
 (function () {
-  const { t, tx, esc, pad, site } = window.APP;
+  const { t, tx, has, esc, pad, site } = window.APP;
   const CATS = window.CATEGORIES || [];
   const PROJ = window.PROJECTS || [];
   const PER_PAGE = 4;
@@ -31,7 +31,7 @@
     const fallback = yt && !p.thumb ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'"` : '';
     const media = thumb
       ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async"${fallback}>`
-      : `<span class="diagram">${diagramFor(p, i)}</span><span>${esc(tx(p.thumbPlaceholder))}</span>`;
+      : `<span class="diagram live">${diagramFor(p, i)}</span>${has(p.thumbPlaceholder) ? `<span>${esc(tx(p.thumbPlaceholder))}</span>` : ''}`;
     const hasVideo = p.video || tx(p.videoPlaceholder);
     return `<a class="card" href="proyecto.html?id=${encodeURIComponent(p.id)}">
       <div class="thumb">${media}
