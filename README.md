@@ -67,7 +67,7 @@ Con `detail: true`, crea `data/projects/<id>.js` copiando `data/projects/clasifi
 - `chapters: [{ id, nav, toc, title, lead, blocks: [...] }]`: los capítulos con su índice lateral.
 - `cta: { title, text }` y `footerTags`.
 
-Tipos de bloque dentro de un capítulo: `prose`, `tldr`, `cols`, `pipe`, `route`, `tableProse`, `register`, `proseCode`, `chips`, `seq`, `guard`, `gallery`, `io`. El archivo de cajas tiene un ejemplo de casi todos.
+Tipos de bloque dentro de un capítulo: `prose`, `tldr`, `cols`, `pipe`, `route`, `tableProse`, `table` (tabla genérica: `head`, `rows`, `legend`, `prose` opcional), `register`, `proseCode`, `chips`, `seq`, `guard`, `gallery`, `io`. El archivo de cajas tiene un ejemplo de casi todos.
 
 Formato de texto: `**negrita**`, `*cursiva*` y `[[término|definición]]` (muestra la definición al pasar el ratón).
 

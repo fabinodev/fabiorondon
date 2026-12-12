@@ -4,7 +4,7 @@
    ---------------------------------------------------------------------
    Formato de texto:  **negrita**   *cursiva*   [[término|definición al pasar el ratón]]
    Cada capítulo tiene bloques (ver README): tldr, cols, pipe, route,
-   tableProse, register, proseCode, chips, seq, guard, prose, gallery, io.
+   tableProse, table, register, proseCode, chips, seq, guard, prose, gallery, io.
    ===================================================================== */
 window.PROJECT_DETAILS = window.PROJECT_DETAILS || {};
 window.PROJECT_DETAILS['clasificacion-cajas'] = {

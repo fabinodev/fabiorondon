@@ -65,7 +65,8 @@ window.PROJECTS = [
       es: 'Un solo PID controla la válvula de entrada y la de salida (split range) para llenar y vaciar un tanque de agua.',
       en: 'A single PID controls both the inlet and outlet valves (split range) to fill and drain a water tank.'
     },
-    tags: 'PID · SPLIT RANGE',
+    tags: 'S7-300 · KOP · PID',
+    detail: true,
     video: 'https://youtu.be/q58PCvbloN8',
     thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
   },

@@ -99,6 +99,14 @@
         ${has(tb.legend) ? `<p>${esc(tx(tb.legend))}</p>` : ''}</div>
         <div class="prose">${paras(b.prose)}</div></div>`;
     },
+    table: (b) => {
+      const mono = b.mono || [];
+      const cell = (c, i) => `<td${mono.includes(i) ? ' class="code"' : ''}>${i === 0 ? `<strong>${esc(tx(c))}</strong>` : esc(tx(c))}</td>`;
+      const tbl = `<div class="tbl"><div class="tbl-s"><table><thead><tr>${b.head.map((h) => `<th>${esc(tx(h))}</th>`).join('')}</tr></thead>
+        <tbody>${b.rows.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table></div>
+        ${has(b.legend) ? `<p>${esc(tx(b.legend))}</p>` : ''}</div>`;
+      return b.prose ? `<div class="mx">${tbl}<div class="prose">${paras(b.prose)}</div></div>` : tbl;
+    },
     register: (b) => {
       const n = b.cells || 16;
       const cells = Array.from({ length: n }, (_, i) => `<span class="cell${i === b.target ? ' tgt' : ''}" style="animation-delay:${(i * 0.35).toFixed(2)}s">${i}</span>`).join('');
