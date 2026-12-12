@@ -31,8 +31,8 @@ window.PROJECTS = [
     led: '#16A34A',
     title: { es: 'Clasificación automática de cajas', en: 'Automatic box sorting' },
     summary: {
-      es: 'S7-300 (CPU 315-2 PN/DP) programado en KOP y simulado en Factory I/O.',
-      en: 'S7-300 (CPU 315-2 PN/DP) programmed in LAD and simulated in Factory I/O.'
+      es: 'Línea automatizada para almacenes logísticos. Identifica cajas de tres tamaños, sigue su posición con un encoder y un registro de desplazamiento, y las desvía a su línea, donde se etiquetan y se paletizan mediante secuencias GRAFCET. Escalable a más tipos de caja y más cajas por palet.',
+      en: 'Automated line for logistics warehouses. It identifies boxes of three sizes, tracks their position with an encoder and a shift register, and diverts them to their line, where they are labelled and palletised by GRAFCET sequences. Scalable to more box types and more boxes per pallet.'
     },
     tags: 'S7-300 · KOP',
     detail: true,                                // tiene página detallada en data/projects/clasificacion-cajas.js
@@ -48,7 +48,10 @@ window.PROJECTS = [
     code: 'ST-02',
     led: '#16A34A',
     title: { es: 'Elevador industrial automatizado', en: 'Automated industrial elevator' },
-    summary: { es: 'Elevador de cuatro plantas con llamadas, frenado suave y protección ante emergencias y averías.', en: 'Four-floor elevator with stored calls, smooth slow-down and protection against emergencies and faults.' },
+    summary: {
+      es: 'Elevador industrial de tres plantas más la planta baja, controlado por un autómata Siemens. El elevador atiende las llamadas de cada planta, frena con suavidad al llegar y abre y cierra la puerta automáticamente. Ampliable a más plantas o adaptarse a uso residencial.',
+      en: 'Industrial elevator with three floors plus the ground floor, controlled by a Siemens PLC. It answers calls from every floor, slows down smoothly on arrival and opens and closes the door automatically. Expandable to more floors or adaptable to residential use.'
+    },
     tags: 'S7-300 · KOP · AWL',
     detail: true,
     video: 'https://youtu.be/jWawbR2LFGM',
@@ -62,8 +65,8 @@ window.PROJECTS = [
     led: '#16A34A',
     title: { es: 'Control PID split range de nivel en tanque', en: 'Split-range PID level control of a tank' },
     summary: {
-      es: 'Un solo PID controla la válvula de entrada y la de salida (split range) para llenar y vaciar un tanque de agua.',
-      en: 'A single PID controls both the inlet and outlet valves (split range) to fill and drain a water tank.'
+      es: 'Un regulador PID con split range gobierna con una sola salida las válvulas de llenado y de vaciado para mantener el nivel de un tanque. Incluye modo manual con dos potenciómetros, marcha, paro, emergencia con rearme y detección de fallos de nivel alto (con vaciado de seguridad) y de desviación de regulación.',
+      en: 'A split-range PID controller drives the fill and drain valves with a single output to hold a tank\'s level. It includes manual mode with two potentiometers, start, stop, emergency stop with reset, and detection of high-level faults (with a safety drain) and control deviation.'
     },
     tags: 'S7-300 · KOP · PID',
     detail: true,
@@ -78,8 +81,8 @@ window.PROJECTS = [
     led: '#16A34A',
     title: { es: 'Llenado y vaciado de tanque por control digital', en: 'Digital fill-and-drain control of a tank' },
     summary: {
-      es: 'Un S7-300 llena y vacía un tanque de agua en ciclo automático solo con señales digitales, con seguridad y detección de fallos.',
-      en: 'An S7-300 fills and drains a water tank in an automatic cycle using digital signals only, with safety and fault detection.'
+      es: 'Control automático del llenado y vaciado de un tanque de agua que usa dos sensores de nivel y funciona en ciclo continuo. Incluye marcha y paro, emergencia con rearme y detección de fallos de llenado y de sensores. Se puede ampliar a varios tanques, a bombas con alternancia y a supervisión con HMI o SCADA.',
+      en: 'Automatic fill and drain control of a water tank using two level sensors and running in a continuous cycle. It includes start and stop, emergency stop with reset, and detection of filling and sensor faults. It can be extended to several tanks, pumps with alternation and supervision via HMI or SCADA.'
     },
     tags: 'S7-300 · KOP · AWL',
     detail: true,
