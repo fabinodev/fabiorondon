@@ -238,3 +238,4 @@ button.play:hover{background:rgba(255,255,255,.18);transform:scale(1.04)}
 .nf{padding:64px 0}
 .nf .hero-main{align-items:flex-start}
 .nf a{text-decoration:none;font-family:var(--mono);font-size:.85rem;padding:12px 18px;border-radius:8px;background:var(--ink);color:var(--on-ink)}
+.guard+.prose,.pipe+.prose{margin-top:24px}.prose+.pipe{margin-top:12px}

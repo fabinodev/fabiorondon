@@ -48,8 +48,9 @@ window.PROJECTS = [
     code: 'ST-02',
     led: '#16A34A',
     title: { es: 'Elevador industrial automatizado', en: 'Automated industrial elevator' },
-    summary: { es: '[Una línea sobre el proyecto.]', en: '[One line about the project.]' },
-    tags: '[TAGS]',
+    summary: { es: 'Elevador de tres plantas con llamadas, frenado suave y protección ante emergencias y averías.', en: 'Three-floor elevator with stored calls, smooth slow-down and protection against emergencies and faults.' },
+    tags: 'PLC Siemens · [LENGUAJE]',
+    detail: true,
     video: 'https://youtu.be/jWawbR2LFGM',
     thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
   },
