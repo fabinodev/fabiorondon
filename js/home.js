@@ -80,8 +80,9 @@
 
   function updatePager() {
     const n = pagesCount();
-    $('prev').disabled = pageIndex <= 0;
-    $('next').disabled = pageIndex >= n - 1;
+    /* Flechas redondas a los lados: solo se muestra la que lleva a otra página */
+    $('prev').hidden = pageIndex <= 0;
+    $('next').hidden = pageIndex >= n - 1;
     $('dots').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === pageIndex)));
   }
 

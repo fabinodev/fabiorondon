@@ -97,10 +97,6 @@
       <div class="kpi-head"><span data-i18n="stats.plcs">AUTÓMATAS</span><span aria-hidden="true">CPU</span></div>
       <p class="kpi-val">S7-300 · S7-1200</p>
     </div>
-    <div class="kpi-cell">
-      <div class="kpi-head"><span data-i18n="stats.sim">SIMULACIÓN</span><span aria-hidden="true">SIM</span></div>
-      <p class="kpi-val">Factory I/O</p>
-    </div>
     <div class="kpi-cell kpi-on">
       <div class="kpi-head"><span data-i18n="stats.status">ESTADO</span><span>ON</span></div>
       <p class="kpi-val" data-i18n="stats.available">Disponibilidad inmediata</p>
@@ -131,15 +127,17 @@
     </div>
     <div class="pager">
       <span class="count" id="count-label" aria-live="polite"></span>
-      <button type="button" class="arrow" id="prev" data-i18n-attr="aria-label:projects.prev" aria-label="Proyectos anteriores">←</button>
-      <button type="button" class="arrow primary" id="next" data-i18n-attr="aria-label:projects.next" aria-label="Proyectos siguientes">→</button>
     </div>
   </div>
 
   <div id="tabs" class="tabs" role="tablist" data-i18n-attr="aria-label:projects.tabs" aria-label="Categorías de proyectos"></div>
 
   <div id="panel" role="tabpanel">
-    <div id="track" class="track"></div>
+    <div class="track-wrap">
+      <div id="track" class="track"></div>
+      <button type="button" class="arrow side prev" id="prev" data-i18n-attr="aria-label:projects.prev" aria-label="Proyectos anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="arrow side next" id="next" data-i18n-attr="aria-label:projects.next" aria-label="Proyectos siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
     <div id="dots" class="dots"></div>
     <div id="empty" class="empty" hidden>
       <p class="standby">○ STANDBY</p>
