@@ -62,6 +62,8 @@
     root.querySelectorAll('[data-site-href]').forEach((el) => {
       const k = el.dataset.siteHref;
       el.setAttribute('href', k === 'email' ? `mailto:${site.email}` : (site[k] || '#'));
+      /* Sin CV todavía: el botón se oculta para no enlazar a un archivo que no existe */
+      if (k === 'cv') el.hidden = !site.cv;
     });
   }
 
