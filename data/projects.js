@@ -92,9 +92,39 @@ window.PROJECTS = [
   },
 
   {
-    id: 'llenadora-botellas',
+    id: 'pid-split-range-tanque',
     category: 'plc',
     code: 'ST-03',
+    led: '#16A34A',
+    title: { es: 'Control PID split range de nivel en tanque', en: 'Split-range PID level control of a tank' },
+    summary: {
+      es: 'Un solo PID controla la válvula de entrada y la de salida (split range) para llenar y vaciar un tanque de agua.',
+      en: 'A single PID controls both the inlet and outlet valves (split range) to fill and drain a water tank.'
+    },
+    tags: 'PID · SPLIT RANGE',
+    video: 'https://youtu.be/q58PCvbloN8',
+    thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
+  },
+
+  {
+    id: 'tanque-control-digital',
+    category: 'plc',
+    code: 'ST-04',
+    led: '#16A34A',
+    title: { es: 'Llenado y vaciado de tanque por control digital', en: 'Digital fill-and-drain control of a tank' },
+    summary: {
+      es: 'Un tanque de agua se llena y se vacía de forma continua, controlado por pulsos digitales.',
+      en: 'A water tank fills and drains continuously, controlled by digital pulses.'
+    },
+    tags: { es: 'CONTROL DIGITAL', en: 'DIGITAL CONTROL' },
+    video: 'https://youtu.be/7drc12LXYXw',
+    thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
+  },
+
+  {
+    id: 'llenadora-botellas',
+    category: 'plc',
+    code: 'ST-05',
     led: '#F59E0B',
     title: { es: 'Máquina llenadora de botellas', en: 'Bottle filling machine' },
     summary: {
@@ -108,7 +138,7 @@ window.PROJECTS = [
   {
     id: 'fabricacion-resortes',
     category: 'plc',
-    code: 'ST-04',
+    code: 'ST-06',
     led: '#16A34A',
     title: { es: 'Fabricación automatizada de resortes', en: 'Automated spring manufacturing' },
     summary: {
