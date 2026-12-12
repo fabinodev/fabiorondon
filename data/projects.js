@@ -103,7 +103,7 @@ window.PROJECTS = [
     note: { es: 'Este proyecto es el proyecto final del curso ELEM0110.', en: 'This project is the final project of the ELEM0110 course.' },
     ladder: true,
     body: false,
-    tags: '[PLC] · DOC',
+    tags: 'S7-1200 · KOP · AWL',
     thumbPlaceholder: { es: '[VÍDEO / ESQUEMA]', en: '[VIDEO / SCHEMATIC]' }
   },
 
@@ -119,7 +119,7 @@ window.PROJECTS = [
     },
     ladder: true,
     body: false,
-    tags: 'S7-1200 · GRAFCET',
+    tags: 'S7-1200 · KOP · AWL',
     thumbPlaceholder: { es: '[CAPTURA HMI / SCADA]', en: '[HMI / SCADA SCREENSHOT]' }
   }
 ];
