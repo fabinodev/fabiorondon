@@ -30,10 +30,10 @@
     const v = parseVideo(p.video);
     if (!v && !has(p.videoPlaceholder)) return '';
     const poster = v && v.kind === 'youtube'
-      ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : p.videoPoster;
+      ? `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg` : p.videoPoster;
     /* Fachada: el reproductor real solo se carga al pulsar (carga diferida) */
     return `<section class="section wrap"><div class="video" id="video">
-      ${poster ? `<img class="poster" src="${esc(poster)}" alt="" loading="lazy" decoding="async">` : ''}
+      ${poster ? `<img class="poster" src="${esc(poster)}" alt="" loading="lazy" decoding="async"${v && v.kind === 'youtube' ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"` : ''}>` : ''}
       <button type="button" class="play-big" id="play" aria-label="${esc(t('project.play'))}" ${v ? '' : 'disabled'}>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"></path></svg></button>
       ${has(p.videoLabel) ? `<span class="rec">${esc(tx(p.videoLabel))}</span>` : ''}
