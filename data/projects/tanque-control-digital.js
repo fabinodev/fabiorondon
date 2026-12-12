@@ -26,6 +26,13 @@ window.PROJECT_DETAILS['tanque-control-digital'] = {
   ],
   highlight: { k: { es: 'TIEMPO DE VACIADO', en: 'DRAIN TIME' }, v: '25 s', x: { es: 'CICLO AUTOMÁTICO', en: 'AUTOMATIC CYCLE' } },
   footerTags: 'S7-300 · KOP · AWL · FACTORY I/O',
+  cta: {
+    title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
+    text: {
+      es: 'Si te interesa la lógica de control en KOP y AWL, la detección de averías o cómo llevarlo a una instalación real con varios tanques, bombas y supervisión HMI/SCADA, escríbeme.',
+      en: 'If you are interested in the KOP and AWL control logic, the fault detection or how to take it to a real installation with several tanks, pumps and HMI/SCADA supervision, get in touch.'
+    }
+  },
 
   chapters: [
     {

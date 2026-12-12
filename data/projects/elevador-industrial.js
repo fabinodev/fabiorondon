@@ -26,6 +26,13 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
     { k: { es: 'PUERTA', en: 'DOOR' }, v: { es: 'Pusher\nneumático', en: 'Pneumatic\npusher' } }
   ],
   footerTags: 'S7-300 · KOP · AWL',
+  cta: {
+    title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
+    text: {
+      es: 'Si te interesa la lógica de control en KOP y AWL o cómo llevarlo a un edificio real con más plantas y puertas de planta, escríbeme.',
+      en: 'If you are interested in the KOP and AWL control logic or how to take it to a real building with more floors and landing doors, get in touch.'
+    }
+  },
   highlight: { k: { es: 'PLANTAS', en: 'FLOORS' }, v: '0 · 1 · 2 · 3', x: { es: 'AMPLIABLE', en: 'EXPANDABLE' } },
 
   chapters: [
