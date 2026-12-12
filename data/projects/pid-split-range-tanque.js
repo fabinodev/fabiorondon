@@ -26,7 +26,7 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
     { k: { es: 'SOFTWARE', en: 'SOFTWARE' }, v: 'SIMATIC Manager\nSTEP 7 · PLCSIM' },
     { k: { es: 'SIMULACIÓN', en: 'SIMULATION' }, v: { es: 'Factory I/O\nSeñales analógicas', en: 'Factory I/O\nAnalogue signals' } }
   ],
-  highlight: { k: { es: 'AJUSTE PID', en: 'PID TUNING' }, v: 'Kp 0,8 · Ti 5 s · Td 300 ms', x: { es: 'CADA 100 ms', en: 'EVERY 100 ms' } },
+  highlight: { k: { es: 'SPLIT RANGE · SALIDA PID', en: 'SPLIT RANGE · PID OUTPUT' }, v: '−100 % ← 0 → +100 %', x: { es: 'VACIADO · LLENADO', en: 'DRAIN · FILL' } },
   footerTags: 'STEP 7 · CONT_C (FB41) · SPLIT RANGE · FACTORY I/O',
 
   chapters: [
