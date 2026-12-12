@@ -7,24 +7,26 @@ window.PROJECT_DETAILS = window.PROJECT_DETAILS || {};
 window.PROJECT_DETAILS['elevador-industrial'] = {
   kicker: { es: 'PROYECTO PLC · AUTOMATIZACIÓN INDUSTRIAL', en: 'PLC PROJECT · INDUSTRIAL AUTOMATION' },
   status: { es: 'Validado en simulación', en: 'Validated in simulation' },
-  titleTail: { es: 'de tres plantas.', en: 'with three floors.' },
+  titleTail: { es: 'de cuatro plantas.', en: 'with four floors.' },
   intro: {
-    es: 'Un elevador de tres plantas, incluida la planta baja, controlado por un PLC de Siemens. Guarda las llamadas, frena con suavidad al llegar a cada piso y se protege ante situaciones peligrosas y averías.',
-    en: 'A three-floor elevator, ground floor included, controlled by a Siemens PLC. It stores calls, slows down smoothly at each floor and protects itself against dangerous situations and faults.'
+    es: 'Un elevador de cuatro plantas (planta baja y tres pisos), controlado por un PLC Siemens S7-300. Guarda las llamadas, frena con suavidad al llegar a cada piso y se protege ante situaciones peligrosas y averías.',
+    en: 'A four-floor elevator (ground floor plus three floors), controlled by a Siemens S7-300 PLC. It stores calls, slows down smoothly at each floor and protects itself against dangerous situations and faults.'
   },
   badges: [
-    { t: 'PLC Siemens', accent: true },
-    { t: { es: 'Seguridad y fallos', en: 'Safety and faults' }, accent: true },
+    { t: 'SIMATIC S7-300', accent: true },
+    { t: 'KOP · AWL', accent: true },
+    { t: { es: 'Seguridad y fallos', en: 'Safety and faults' } },
     { t: { es: 'Simulación', en: 'Simulation' } },
     { t: { es: 'Neumática', en: 'Pneumatics' } },
     { t: { es: 'Panel de mando', en: 'Control panel' } }
   ],
   specs: [
-    { k: { es: 'AUTÓMATA', en: 'PLC' }, v: { es: 'Siemens\n[Modelo]', en: 'Siemens\n[Model]' } },
+    { k: { es: 'AUTÓMATA', en: 'PLC' }, v: 'Siemens\nS7-300' },
     { k: { es: 'PANEL', en: 'PANEL' }, v: { es: '4 botones\n3 pilotos', en: '4 buttons\n3 pilot lights' } },
     { k: { es: 'PUERTA', en: 'DOOR' }, v: { es: 'Pusher\nneumático', en: 'Pneumatic\npusher' } }
   ],
-  highlight: { k: { es: 'PLANTAS', en: 'FLOORS' }, v: '0 · 1 · 2', x: { es: 'AMPLIABLE', en: 'EXPANDABLE' } },
+  footerTags: 'S7-300 · KOP · AWL',
+  highlight: { k: { es: 'PLANTAS', en: 'FLOORS' }, v: '0 · 1 · 2 · 3', x: { es: 'AMPLIABLE', en: 'EXPANDABLE' } },
 
   chapters: [
     {
@@ -39,7 +41,7 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
       blocks: [
         { type: 'cols',
           prose: [
-            { es: 'Tiene **tres plantas**, incluida una planta cero o planta baja, y **una sola puerta**. En la realidad la puerta subiría con la cabina; por limitaciones de la simulación, se queda en el suelo.', en: 'It has **three floors**, including a ground floor (floor zero), and **a single door**. In reality the door would travel with the car; due to simulation limits, it stays on the ground.' },
+            { es: 'Tiene **cuatro plantas**: la planta cero o planta baja y los pisos 1, 2 y 3, y **una sola puerta**. En la realidad la puerta subiría con la cabina; por limitaciones de la simulación, se queda en el suelo.', en: 'It has **four floors**: the ground floor (floor zero) and floors 1, 2 and 3, and **a single door**. In reality the door would travel with the car; due to simulation limits, it stays on the ground.' },
             { es: 'La puerta está simulada con un [[pusher neumático|Actuador accionado por aire comprimido; aquí representa la apertura y el cierre de la puerta.]] que se activa o se desactiva para representar la apertura y el cierre.', en: 'The door is simulated with a [[pneumatic pusher|Compressed-air actuator; here it represents the door opening and closing.]] that is switched on or off to represent opening and closing.' },
             { es: 'Todo el sistema está **simulado por ordenador**, lo que permite probarlo y provocar averías a propósito sin riesgo para nadie.', en: 'The whole system is **simulated on a computer**, which makes it possible to test it and cause faults on purpose without any risk to anyone.' }
           ],

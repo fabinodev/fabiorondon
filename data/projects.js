@@ -48,8 +48,8 @@ window.PROJECTS = [
     code: 'ST-02',
     led: '#16A34A',
     title: { es: 'Elevador industrial automatizado', en: 'Automated industrial elevator' },
-    summary: { es: 'Elevador de tres plantas con llamadas, frenado suave y protección ante emergencias y averías.', en: 'Three-floor elevator with stored calls, smooth slow-down and protection against emergencies and faults.' },
-    tags: 'PLC Siemens · [LENGUAJE]',
+    summary: { es: 'Elevador de cuatro plantas con llamadas, frenado suave y protección ante emergencias y averías.', en: 'Four-floor elevator with stored calls, smooth slow-down and protection against emergencies and faults.' },
+    tags: 'S7-300 · KOP · AWL',
     detail: true,
     video: 'https://youtu.be/jWawbR2LFGM',
     thumbPlaceholder: { es: '[MINIATURA]', en: '[THUMBNAIL]' }
