@@ -28,6 +28,13 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
   ],
   highlight: { k: { es: 'SPLIT RANGE · SALIDA PID', en: 'SPLIT RANGE · PID OUTPUT' }, v: '−100 % ← 0 → +100 %', x: { es: 'VACIADO · LLENADO', en: 'DRAIN · FILL' } },
   footerTags: 'STEP 7 · CONT_C (FB41) · SPLIT RANGE · FACTORY I/O',
+  cta: {
+    title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
+    text: {
+      es: 'Si te interesa la regulación PID con CONT_C, el split range o cómo llevarlo a una planta real con varios tanques, otros lazos PID y supervisión HMI/SCADA, escríbeme.',
+      en: 'If you are interested in PID control with CONT_C, the split range or how to take it to a real plant with several tanks, other PID loops and HMI/SCADA supervision, get in touch.'
+    }
+  },
 
   chapters: [
     {

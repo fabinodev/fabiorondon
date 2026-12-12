@@ -101,6 +101,13 @@ window.PROJECTS = [
       en: 'Batch preparation of 100 L of mango nectar: it heats it to 85 ± 2 °C in a jacketed, stirred tank and keeps it recirculating so it does not cool down in the pipework. It is then hot-filled (hot fill), bottle by bottle, on a conveyor belt, at about 10 bottles per minute.'
     },
     note: { es: 'Este proyecto es el proyecto final del curso ELEM0110.', en: 'This project is the final project of the ELEM0110 course.' },
+    cta: {
+      title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
+      text: {
+        es: 'Si te interesa la programación del calentamiento a 85 °C, la recirculación y el llenado en caliente botella a botella, o cómo llevarlo a una línea real, escríbeme.',
+        en: 'If you are interested in the program for the 85 °C heating, the recirculation and the bottle-by-bottle hot filling, or how to take it to a real line, get in touch.'
+      }
+    },
     ladder: true,
     body: false,
     tags: 'S7-1200 · KOP · AWL'
@@ -115,6 +122,13 @@ window.PROJECTS = [
     summary: {
       es: 'Máquina automatizada de fabricación de resortes. Unos rodillos introducen la punta del alambre en una pinza de muelle montada en el mandril; luego el mandril gira con un servo, mientras un segundo servo, lo desplaza sobre un carro, de modo que las espiras se forman con un paso uniforme. Al completar el número de vueltas programado, un cilindro neumático corta el alambre, la pinza se abre, un expulsor deja caer el resorte a la caja, un sensor lo detecta y el ciclo se reinicia.',
       en: 'Automated spring-making machine. Rollers feed the tip of the wire into a collet mounted on the mandrel; the mandrel is then rotated by a servo while a second servo moves it along a carriage, so the coils are formed with a uniform pitch. Once the programmed number of turns is reached, a pneumatic cylinder cuts the wire, the collet opens, an ejector drops the spring into the box, a sensor detects it and the cycle restarts.'
+    },
+    cta: {
+      title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
+      text: {
+        es: 'Si te interesa la sincronización de los dos servos, el ciclo de corte y expulsión o cómo llevarlo a una máquina real, escríbeme.',
+        en: 'If you are interested in synchronising the two servos, the cut and eject cycle or how to take it to a real machine, get in touch.'
+      }
     },
     ladder: true,
     body: false,
