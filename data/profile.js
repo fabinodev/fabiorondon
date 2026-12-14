@@ -20,7 +20,7 @@ window.EDUCATION = [
       es: 'Certificado de Profesionalidad ELEM0110 – Desarrollo de Proyectos de Sistemas de Automatización Industrial',
       en: 'Professional Certificate ELEM0110 – Development of Industrial Automation System Projects'
     },
-    institution: { es: '[Centro de formación, Madrid]', en: '[Training centre, Madrid]' },
+    institution: { es: 'Centro de Estudios Delta, Alcalá de Henares', en: 'Centro de Estudios Delta, Alcalá de Henares' },
     dates: { es: 'Fin previsto: feb 2027', en: 'Expected end: Feb 2027' },
     pill: { es: 'EN CURSO', en: 'IN PROGRESS' },
     current: true
