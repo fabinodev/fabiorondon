@@ -31,10 +31,6 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
     {
       es: 'Continuación del [clasificador de cajas hecho con PLC en Factory I/O](proyecto.html?id=clasificacion-cajas).',
       en: 'A continuation of the [box sorter built with a PLC in Factory I/O](proyecto.html?id=clasificacion-cajas).'
-    },
-    {
-      es: 'Era necesario implementar un agente externo que ordenara y clasificara las cajas en los pallets, ya que estas llegaban desordenadas después del clasificado y etiquetado.',
-      en: 'An external agent was needed to arrange and sort the boxes on the pallets, since they arrived out of order after sorting and labelling.'
     }
   ],
   keywords: ['KUKA KR 120 R1800 nano', 'RoboDK', 'Python'],
@@ -54,6 +50,9 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
       title: { es: 'Planteamiento', en: 'Problem statement' },
       blocks: [
         { type: 'p', items: [{
+          es: 'Era necesario implementar un agente externo que ordenara y clasificara las cajas en los pallets, ya que estas llegaban desordenadas después del clasificado y etiquetado.',
+          en: 'An external agent was needed to arrange and sort the boxes on the pallets, since they arrived out of order after sorting and labelling.'
+        }, {
           es: 'Se tienen distintos tipos de caja: pequeña, mediana y grande (S, M y L). Para la simulación se escogió el robot industrial KUKA KR 120 R1800 nano, de 6 ejes, que tiene capacidad de sobra para esta tarea: tiene un alcance máximo de 1803 mm y una carga nominal de 120 kg. Además, se simuló un pallet con las medidas aproximadas del de Factory I/O, 760 × 760 mm, y cajas también de tamaño aproximado al de Factory I/O.',
           en: 'There are different box types: small, medium and large (S, M and L). The industrial robot chosen for the simulation is the 6-axis KUKA KR 120 R1800 nano, which has more than enough capacity for this task: a maximum reach of 1803 mm and a rated payload of 120 kg. A pallet was also simulated with roughly the same dimensions as the Factory I/O one, 760 × 760 mm, and boxes also sized close to the Factory I/O ones.'
         }] },
