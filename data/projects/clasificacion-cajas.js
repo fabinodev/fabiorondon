@@ -18,11 +18,7 @@ window.PROJECT_DETAILS['clasificacion-cajas'] = {
   badges: [
     { t: 'SIMATIC STEP 7', accent: true },
     { t: 'SHRB · FC92', accent: true },
-    { t: 'GRAFCET' },
-    { t: 'Factory I/O' },
-    { t: { es: 'Sensores capacitivos', en: 'Capacitive sensors' } },
-    { t: { es: 'Neumática', en: 'Pneumatics' } },
-    { t: { es: 'Encoder incremental', en: 'Incremental encoder' } }
+    { t: 'GRAFCET' }
   ],
   videoLabel: { es: '● REC · FACTORY I/O + SIEMENS S7', en: '● REC · FACTORY I/O + SIEMENS S7' },
   specs: [

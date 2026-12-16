@@ -14,10 +14,7 @@ window.PROJECT_DETAILS['tanque-control-digital'] = {
   badges: [
     { t: 'SIEMENS S7-300', accent: true },
     { t: { es: 'Control digital', en: 'Digital control' }, accent: true },
-    { t: 'KOP · AWL' },
-    { t: 'Factory I/O' },
-    { t: { es: 'Vigilancia por tiempo', en: 'Time monitoring' } },
-    { t: { es: 'Seguridad y fallos', en: 'Safety and faults' } }
+    { t: 'KOP · AWL' }
   ],
   specs: [
     { k: { es: 'AUTÓMATA', en: 'PLC' }, v: 'Siemens\nS7-300' },

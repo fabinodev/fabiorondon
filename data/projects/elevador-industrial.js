@@ -14,11 +14,7 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
   },
   badges: [
     { t: 'SIMATIC S7-300', accent: true },
-    { t: 'KOP · AWL', accent: true },
-    { t: { es: 'Seguridad y fallos', en: 'Safety and faults' } },
-    { t: { es: 'Simulación', en: 'Simulation' } },
-    { t: { es: 'Neumática', en: 'Pneumatics' } },
-    { t: { es: 'Panel de mando', en: 'Control panel' } }
+    { t: 'KOP · AWL', accent: true }
   ],
   specs: [
     { k: { es: 'AUTÓMATA', en: 'PLC' }, v: 'Siemens\nS7-300' },
