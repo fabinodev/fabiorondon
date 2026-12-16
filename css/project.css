@@ -253,3 +253,76 @@ button.play:hover{background:rgba(255,255,255,.18);transform:scale(1.04)}
 @keyframes ld-fade{0%{opacity:0}3%,78%{opacity:1}88%,100%{opacity:0}}
 @keyframes ld-coil{0%,30%{stroke:#C9CDD3}34%,78%{stroke:var(--g-hi);filter:drop-shadow(0 0 4px var(--g-hi))}88%,100%{stroke:#C9CDD3}}
 @media (prefers-reduced-motion:reduce){.ladder .lw,.ladder .le,.ladder .ls,.ladder .lc path{animation:none}}
+
+/* =====================================================================
+   FORMATO INFORME TÉCNICO (layout: 'paper')
+   Una "hoja" con tipografía con serifa, secciones numeradas, tablas de
+   estilo académico (solo filetes horizontales), figura de vídeos y
+   referencias. Usa las mismas variables, así que el modo oscuro funciona.
+   ===================================================================== */
+.is-paper{--serif:'Source Serif 4',Georgia,'Times New Roman',serif}
+.paper{padding:40px 0 56px}
+.paper-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;align-items:start}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 30px 60px -40px var(--shadow);padding:64px 72px 56px;font-family:var(--serif);font-size:1.07rem;line-height:1.72;color:var(--ink-2)}
+.sheet a{color:var(--g-dk);text-underline-offset:3px}
+.sheet code{font-family:var(--mono);font-size:.82em;background:var(--panel-3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink)}
+.phead{text-align:center;padding-bottom:28px;border-bottom:3px double var(--line-2)}
+.pmeta-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-align:left}
+.phead h1{font-family:var(--serif);font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.01em;margin:36px auto 30px;max-width:22ch;text-wrap:balance}
+.pmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:16px 20px;margin:0;padding-top:22px;border-top:1px solid var(--line)}
+.pmeta dt{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.pmeta dd{margin:0;font-size:.95rem;color:var(--ink);line-height:1.4}
+.pabs{margin:36px 0 0;padding:26px 32px;background:var(--panel-3);border-radius:4px}
+.pabs h2{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+.pabs p{margin-bottom:8px;font-style:italic}
+.pabs .pkw{font-style:normal;font-size:.9rem;margin:14px 0 0;color:var(--muted)}
+.pabs .pkw b{color:var(--ink);font-weight:600}
+/* Figura con tres vídeos uno al lado del otro */
+.pfig{margin:40px 0 8px}
+.pvids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pvid{margin:0}
+.pvid-f{position:relative;aspect-ratio:16/9;background:#111418;border:1px solid var(--line-2);border-radius:3px;overflow:hidden;display:grid;place-items:center}
+.pvid-f.empty{background:repeating-linear-gradient(135deg,var(--panel-3) 0 10px,var(--card) 10px 20px);border-style:dashed}
+.pvid-f img,.pvid-f iframe,.pvid-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.pvid-play{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(17,20,24,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pvid-f.empty .pvid-play{background:var(--card);border-color:var(--line-2);color:var(--muted);cursor:default}
+.pvid-ph{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.pvid figcaption{font-size:.88rem;text-align:center;margin-top:8px;color:var(--muted)}
+.pfig>figcaption,.ptab figcaption{font-size:.92rem;color:var(--ink-2)}
+.pfig>figcaption{text-align:center;margin-top:14px}
+.pfig figcaption b,.ptab figcaption b{color:var(--ink);font-weight:600}
+/* Secciones numeradas */
+.psec{margin-top:48px;scroll-margin-top:84px}
+.psec h2{display:flex;align-items:baseline;gap:14px;font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--ink);line-height:1.25;padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.pnum{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--g-dk);min-width:1.4em}
+.psec p{margin-bottom:14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+/* Tablas de estilo académico */
+.ptab{margin:28px 0}
+.ptab figcaption{margin-bottom:10px}
+.sheet table{font-family:var(--sans);font-size:.88rem;min-width:420px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sheet th{background:none;color:var(--ink);font-weight:600;font-size:.8rem;padding:10px 12px;border-bottom:1px solid var(--ink)}
+.sheet td{padding:9px 12px;white-space:normal;border-top:1px solid var(--line);color:var(--ink-2)}
+.sheet tbody tr:first-child td{border-top:0}
+.sheet tbody tr:nth-child(even){background:none}
+.sheet td:first-child{color:var(--ink);font-weight:500}
+.sheet .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet td.code{color:var(--g-dk)}
+.tnote{font-size:.82rem!important;font-style:italic;color:var(--muted);margin:8px 0 0!important;text-align:left!important}
+/* Procedimiento numerado */
+.psteps{counter-reset:st;margin:6px 0 20px;border-left:1px solid var(--line-2);margin-left:15px}
+.psteps li{counter-increment:st;position:relative;padding:0 0 18px 34px}
+.psteps li:last-child{padding-bottom:4px}
+.psteps li::before{content:counter(st);position:absolute;left:-15px;top:.1em;width:30px;height:30px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--ink);border-radius:50%;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink)}
+/* Nota / limitación */
+.pnote{margin:22px 0;padding:16px 20px;border:1px solid var(--line-2);border-left:4px solid var(--amber-ink);border-radius:3px;background:color-mix(in srgb,var(--amber-ink) 6%,var(--card));font-size:.98rem}
+.pnote b{color:var(--ink);font-family:var(--sans);font-weight:600}
+/* Referencias */
+.prefs ol{counter-reset:rf;font-size:.94rem}
+.prefs li{counter-increment:rf;position:relative;padding-left:2.4em;margin-bottom:8px}
+.prefs li::before{content:"[" counter(rf) "]";position:absolute;left:0;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.prefs a{word-break:break-all}
+/* Índice lateral */
+.ptoc a span{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-right:8px}
+@media (max-width:1000px){.paper-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.sheet{padding:36px 22px 32px;font-size:1rem}.pabs{padding:20px}.psec p{text-align:left}}
+@media (max-width:640px){.pvids{grid-template-columns:1fr}}

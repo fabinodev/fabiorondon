@@ -46,7 +46,7 @@
   function renderTabs() {
     $('tabs').innerHTML = CATS.map((c) => {
       const sel = c.id === active;
-      return `<button type="button" class="tab" role="tab" id="tab-${esc(c.id)}" aria-controls="panel" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" data-cat="${esc(c.id)}">${SYM.icon(c.icon, { size: 22 })}<span>${esc(tx(c.label))}</span> <span class="n">[${pad(byCat(c.id).length)}]</span></button>`;
+      return `<button type="button" class="tab" role="tab" id="tab-${esc(c.id)}" aria-controls="panel" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" data-cat="${esc(c.id)}">${SYM.icon(c.icon, { size: 22 })}<span>${esc(tx(c.label))}</span></button>`;
     }).join('');
     $('panel').setAttribute('aria-labelledby', `tab-${active}`);
   }
@@ -62,9 +62,6 @@
     const label = tx(cat.label);
 
     $('active-label').textContent = label;
-    $('count-label').textContent = t('projects.count', {
-      n: pad(list.length), p: pad(n), pages: t(n > 1 ? 'projects.pages' : 'projects.page')
-    });
     $('track').innerHTML = pages.map((pg, k) =>
       `<div class="page" role="group" aria-label="${esc(t('projects.pageOf', { a: k + 1, b: n }))}">${pg.map((p, i) => card(p, k * PER_PAGE + i)).join('')}</div>`).join('');
     $('track').hidden = !list.length;

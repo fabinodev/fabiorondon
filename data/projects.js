@@ -16,8 +16,7 @@
 
 window.CATEGORIES = [
   { id: 'plc',      icon: 'contact', label: { es: 'PLC',                 en: 'PLC' } },
-  { id: 'robotica', icon: 'robot',   label: { es: 'ROBÓTICA',            en: 'ROBOTICS' } },
-  { id: 'esquemas', icon: 'relay',   label: { es: 'ESQUEMAS ELÉCTRICOS', en: 'ELECTRICAL SCHEMATICS' } }
+  { id: 'robotica', icon: 'robot',   label: { es: 'ROBÓTICA',            en: 'ROBOTICS' } }
 ];
 
 /* Colores de LED habituales:
@@ -133,5 +132,21 @@ window.PROJECTS = [
     ladder: true,
     body: false,
     tags: 'S7-1200 · KOP · AWL',
+  },
+
+  /* ---------- ROBÓTICA ---------- */
+  {
+    id: 'ordenacion-cajas-kuka',
+    category: 'robotica',
+    code: 'RB-01',
+    led: '#16A34A',
+    title: { es: 'Ordenación de cajas en pallets con brazo robótico', en: 'Sorting boxes on pallets with a robotic arm' },
+    summary: {
+      es: 'Continuación del clasificador de cajas hecho con PLC en Factory I/O. Era necesario implementar un agente externo que ordenara y clasificara las cajas en los pallets, ya que estas llegaban desordenadas después del clasificado y etiquetado.',
+      en: 'A continuation of the box sorter built with a PLC in Factory I/O. An external agent was needed to arrange and sort the boxes on the pallets, since they arrived out of order after sorting and labelling.'
+    },
+    tags: 'KUKA KR 120 · RoboDK · Python',
+    detail: true,                                // página tipo informe: data/projects/ordenacion-cajas-kuka.js
+    thumb: 'assets/img/ordenacion-cajas-kuka.jpg'
   }
 ];
