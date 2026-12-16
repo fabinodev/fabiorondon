@@ -192,75 +192,77 @@
     </div></div>`;
   }
 
-  /* ---------- Formato "informe técnico" (layout: 'paper') ----------
-     Otra plantilla para proyectos más académicos: título de documento,
-     resumen, figura con varios vídeos, secciones numeradas, tablas con
-     título, procedimiento numerado y referencias. */
+  /* ---------- Formato "técnico" (layout: 'paper') ----------
+     Variante más sobria de la plantilla: misma cabecera que los demás
+     proyectos con la ficha técnica al lado, varios vídeos bajo el título
+     y un cuerpo de lectura con secciones numeradas, tablas y pasos. */
   const PAPER = {
-    p: (b) => paras(b.items),
+    p: (b) => `<div class="prose">${paras(b.items)}</div>`,
     table: (b, n) => {
       const mono = b.mono || [], num = b.num || [];
       const cls = (i) => [mono.includes(i) ? 'code' : '', num.includes(i) ? 'num' : ''].filter(Boolean).join(' ');
-      const td = (c, i) => `<td${cls(i) ? ` class="${cls(i)}"` : ''}>${fmt(c)}</td>`;
-      return `<figure class="ptab"><figcaption><b>${esc(t('paper.table', { n }))}.</b> ${fmt(b.caption)}</figcaption>
-        <div class="tbl-s"><table><thead><tr>${b.head.map((h, i) => `<th${num.includes(i) ? ' class="num"' : ''}>${esc(tx(h))}</th>`).join('')}</tr></thead>
+      const td = (c, i) => `<td${cls(i) ? ` class="${cls(i)}"` : ''}>${i === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`;
+      return `<figure class="ptab"><figcaption><b>${esc(t('paper.table', { n }))}</b>${fmt(b.caption)}</figcaption>
+        <div class="tbl"><div class="tbl-s"><table><thead><tr>${b.head.map((h, i) => `<th${num.includes(i) ? ' class="num"' : ''}>${esc(tx(h))}</th>`).join('')}</tr></thead>
         <tbody>${b.rows.map((r) => `<tr>${r.map(td).join('')}</tr>`).join('')}</tbody></table></div>
-        ${has(b.note) ? `<p class="tnote">${fmt(b.note)}</p>` : ''}</figure>`;
+        ${has(b.note) ? `<p>${fmt(b.note)}</p>` : ''}</div></figure>`;
     },
     steps: (b) => `<ol class="psteps">${b.items.map((i) => `<li>${fmt(i)}</li>`).join('')}</ol>`,
-    note: (b) => `<aside class="pnote"><b>${esc(tx(b.label))}.</b> ${fmt(b.text)}</aside>`
+    note: (b) => `<aside class="pnote"><b>${esc(tx(b.label))}</b><p>${fmt(b.text)}</p></aside>`
   };
 
   function paperVideo(v, k) {
     const src = parseVideo(v.src);
     const yt = src && src.kind === 'youtube';
     const poster = yt ? `https://i.ytimg.com/vi/${src.id}/hqdefault.jpg` : v.poster;
-    const letter = String.fromCharCode(97 + k);
+    const n = String(k + 1).padStart(2, '0');
     const playIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
     return `<figure class="pvid">
       <div class="pvid-f${src ? '' : ' empty'}" data-vid="${k}">
         ${poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async">` : ''}
+        <span class="pvid-n">${n}</span>
         ${src
-          ? `<button type="button" class="pvid-play" aria-label="${esc(t('project.play'))} ${letter}">${playIcon}</button>`
+          ? `<button type="button" class="pvid-play" aria-label="${esc(t('project.play'))} ${k + 1}">${playIcon}</button>`
           : `<span class="pvid-play" aria-hidden="true">${playIcon}</span><span class="pvid-ph">${esc(t('paper.videoPending', { n: k + 1 }))}</span>`}
       </div>
-      <figcaption>(${letter}) ${fmt(v.caption)}</figcaption></figure>`;
+      ${has(v.caption) ? `<figcaption>${fmt(v.caption)}</figcaption>` : ''}</figure>`;
   }
 
   function paperPage() {
-    const fig = p.figure || {};
-    const vids = fig.videos || [];
+    const vids = (p.figure || {}).videos || [];
     const secs = (p.sections || []).filter((s) => s && s.id);
     let tableN = 0;
-    const figN = vids.length ? 1 : 0;
-    const meta = [{ k: t('paper.author'), v: site.name || '' }].concat(p.meta || []).filter((m) => has(m.v));
-    const kw = (p.keywords || []).map((x) => esc(tx(x))).join(' · ');
+    const cat = (window.CATEGORIES || []).find((c) => c.id === p.category);
+    const kicker = has(p.kicker) ? tx(p.kicker) : t('pp.kicker', { cat: cat ? tx(cat.label) : '' });
+    const led = p.led || '#9CA3AF';
+    const meta = (p.meta || []).filter((m) => has(m.v));
+    const badges = (p.keywords || []).map((x, i) => `<span class="badge${i < 2 ? ' ac' : ''}">${esc(tx(x))}</span>`).join('');
     const refs = p.references || [];
+    const pad2 = (i) => String(i + 1).padStart(2, '0');
     const section = (s, i) => {
       const blocks = (s.blocks || []).map((b) => (PAPER[b.type] ? PAPER[b.type](b, b.type === 'table' ? ++tableN : 0) : '')).join('');
-      return `<section class="psec" id="${esc(s.id)}"><h2><span class="pnum">${i + 1}</span>${esc(tx(s.title))}</h2>${blocks}</section>`;
+      return `<section class="psec" id="${esc(s.id)}"><h2><span class="pnum">${pad2(i)}</span>${esc(tx(s.title))}</h2>${blocks}</section>`;
     };
-    const led = p.led || '#9CA3AF';
-    return `<article class="paper"><div class="wrap paper-grid">
-      <div class="sheet">
-        <header class="phead">
-          <div class="pmeta-top"><span>${esc(tx(p.docType))} · ${esc(p.code || '')}</span>
-            ${has(p.status) ? `<span class="status" style="--led:${esc(led)}">${esc(tx(p.status))}</span>` : ''}</div>
-          <h1>${esc(tx(p.title))}</h1>
-          <dl class="pmeta">${meta.map((m) => `<div><dt>${esc(tx(m.k))}</dt><dd>${fmt(m.v)}</dd></div>`).join('')}</dl>
-        </header>
-        ${(p.abstract || []).length ? `<section class="pabs" aria-labelledby="abs-h"><h2 id="abs-h">${esc(t('paper.abstract'))}</h2>${paras(p.abstract)}
-          ${kw ? `<p class="pkw"><b>${esc(t('paper.keywords'))}:</b> ${kw}</p>` : ''}</section>` : ''}
-        ${vids.length ? `<figure class="pfig" id="videos"><div class="pvids">${vids.map(paperVideo).join('')}</div>
-          <figcaption><b>${esc(t('paper.figure', { n: figN }))}.</b> ${fmt(fig.caption)}</figcaption></figure>` : ''}
-        ${secs.map(section).join('')}
-        ${refs.length ? `<section class="psec prefs" id="referencias"><h2>${esc(t('paper.refs'))}</h2><ol>${refs.map((r) =>
-          `<li>${fmt(r.text)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, ''))}</a>` : ''}</li>`).join('')}</ol></section>` : ''}
-      </div>
-      <aside class="side"><nav class="toc ptoc" aria-label="${esc(t('pp.tocLabel'))}"><h3>${esc(t('paper.contents'))}</h3>
-        <ol id="toc">${secs.map((s, i) => `<li><a href="#${esc(s.id)}"><span>${i + 1}</span>${esc(tx(s.title))}</a></li>`).join('')}
-        ${refs.length ? `<li><a href="#referencias"><span>·</span>${esc(t('paper.refs'))}</a></li>` : ''}</ol></nav></aside>
-    </div></article>`;
+    return `<section class="hero"><div class="wrap hero-grid"><div class="hero-main rb">
+        <div class="rb-l">
+          <div class="hero-meta"><span>${esc(kicker)} · ${esc(p.code || '')}</span>
+            ${has(p.status) ? `<span class="status">${esc(tx(p.status))}</span>` : ''}</div>
+          <div><h1>${esc(tx(p.title))}</h1>
+            ${(p.abstract || []).map((x) => `<p class="lead">${fmt(x)}</p>`).join('')}</div>
+          ${badges ? `<div class="badges">${badges}</div>` : ''}
+        </div>
+        ${meta.length ? `<dl class="rb-spec">${meta.map((m) => `<div><dt>${esc(tx(m.k))}</dt><dd>${fmt(m.v)}</dd></div>`).join('')}</dl>` : ''}
+      </div></div></section>
+      ${vids.length ? `<section class="video rb-vids" id="videos" aria-label="${esc(t('pp.video'))}"><div class="wrap"><div class="pvids">${vids.map(paperVideo).join('')}</div></div></section>` : ''}
+      <div class="body"><div class="wrap layout">
+        <div class="sheet">${secs.map(section).join('')}
+          ${refs.length ? `<section class="psec prefs" id="referencias"><h2><span class="pnum">—</span>${esc(t('paper.refs'))}</h2><ol>${refs.map((r) =>
+            `<li>${fmt(r.text)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, ''))}</a>` : ''}</li>`).join('')}</ol></section>` : ''}
+        </div>
+        <aside class="side"><nav class="toc ptoc" aria-label="${esc(t('pp.tocLabel'))}"><h3>${esc(t('paper.contents'))}</h3>
+          <ol id="toc">${secs.map((s, i) => `<li><a href="#${esc(s.id)}"><span>${pad2(i)}</span>${esc(tx(s.title))}</a></li>`).join('')}
+          ${refs.length ? `<li><a href="#referencias"><span>—</span>${esc(t('paper.refs'))}</a></li>` : ''}</ol></nav></aside>
+      </div></div>`;
   }
 
   function startPaperVideo(k) {
@@ -294,13 +296,6 @@
     if (!p) return notFound();
     const paper = p.layout === 'paper';
     document.body.classList.toggle('is-paper', paper);
-    /* Tipografía con serifa solo para el formato informe */
-    if (paper && !document.getElementById('paper-font')) {
-      const l = document.createElement('link');
-      l.id = 'paper-font'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap';
-      document.head.appendChild(l);
-    }
     main.innerHTML = paper
       ? paperPage() + ctaSection()
       : heroSection() + videoSection() + specsSection() + bodySection() + ctaSection();

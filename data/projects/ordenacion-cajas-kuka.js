@@ -2,11 +2,11 @@
    DETALLE DEL PROYECTO: Ordenación de cajas en pallets con brazo robótico
    Se carga solo en proyecto.html?id=ordenacion-cajas-kuka
    ---------------------------------------------------------------------
-   layout: 'paper'  →  página con formato de informe técnico (js/project.js,
-   función paperPage). Secciones numeradas, tablas con título, procedimiento
-   numerado, figura con tres vídeos y referencias.
+   layout: 'paper'  →  variante sobria de la plantilla (js/project.js,
+   función paperPage): cabecera con ficha técnica, tres vídeos bajo el
+   título, secciones numeradas, tablas, pasos numerados y referencias.
 
-   VÍDEOS: rellena "src" de cada uno de los tres huecos de la Figura 1.
+   VÍDEOS: rellena "src" de cada uno de los tres huecos (figure.videos).
      src: 'https://youtu.be/XXXXXXXX'   (YouTube o Vimeo)
      src: 'assets/video/kuka-1.mp4'     (archivo propio)
    Mientras src esté vacío, el hueco muestra "[Vídeo n · pendiente]".
@@ -17,12 +17,13 @@
 window.PROJECT_DETAILS = window.PROJECT_DETAILS || {};
 window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
   layout: 'paper',
-  docType: { es: 'INFORME TÉCNICO · ROBÓTICA', en: 'TECHNICAL REPORT · ROBOTICS' },
+  kicker: { es: 'PROYECTO ROBÓTICA · PYTHON + ROBODK', en: 'ROBOTICS PROJECT · PYTHON + ROBODK' },
   status: { es: 'Funciona en simulación', en: 'Working in simulation' },
 
-  /* Ficha bajo el título */
+  /* Ficha técnica a la derecha del título */
   meta: [
     { k: { es: 'Robot', en: 'Robot' }, v: 'KUKA KR 120 R1800 nano' },
+    { k: { es: 'Alcance · carga', en: 'Reach · payload' }, v: '1803 mm · 120 kg' },
     { k: { es: 'Simulación', en: 'Simulation' }, v: 'RoboDK · Python' },
     { k: { es: 'Movimientos', en: 'Motions' }, v: 'PTP (MoveJ) · LIN (MoveL)' },
     { k: { es: 'Herramienta', en: 'Tool' }, v: { es: 'Ventosa de vacío', en: 'Vacuum gripper' } }
@@ -40,13 +41,12 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
   ],
   keywords: ['KUKA KR 120 R1800 nano', 'RoboDK', 'Python', 'PTP / LIN', { es: 'Paletizado', en: 'Palletising' }, { es: 'Sistemas de referencia', en: 'Reference frames' }],
 
-  /* Figura 1: tres vídeos, uno al lado del otro */
+  /* Tres vídeos bajo el título, uno al lado del otro */
   figure: {
-    caption: { es: 'Vídeos de la simulación.', en: 'Simulation videos.' },
     videos: [
-      { src: '', caption: { es: '[Vídeo 1]', en: '[Video 1]' } },
-      { src: '', caption: { es: '[Vídeo 2]', en: '[Video 2]' } },
-      { src: '', caption: { es: '[Vídeo 3]', en: '[Video 3]' } }
+      { src: '', caption: '' },
+      { src: '', caption: '' },
+      { src: '', caption: '' }
     ]
   },
 
