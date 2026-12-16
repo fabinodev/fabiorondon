@@ -142,8 +142,8 @@ window.PROJECTS = [
     led: '#16A34A',
     title: { es: 'Ordenación de cajas en pallets con brazo robótico', en: 'Sorting boxes on pallets with a robotic arm' },
     summary: {
-      es: 'Continuación del clasificador de cajas hecho con PLC en Factory I/O. Era necesario implementar un agente externo que ordenara y clasificara las cajas en los pallets, ya que estas llegaban desordenadas después del clasificado y etiquetado.',
-      en: 'A continuation of the box sorter built with a PLC in Factory I/O. An external agent was needed to arrange and sort the boxes on the pallets, since they arrived out of order after sorting and labelling.'
+      es: 'Continuación del clasificador de cajas hecho con PLC en Factory I/O. Organización de cajas pequeñas, medianas y grandes (S, M y L) usando un robot industrial KUKA KR 120 R1800 nano, simulado en RoboDK.',
+      en: 'A continuation of the box sorter built with a PLC in Factory I/O. Arranging small, medium and large boxes (S, M and L) using a KUKA KR 120 R1800 nano industrial robot, simulated in RoboDK.'
     },
     tags: 'KUKA KR 120 · RoboDK · Python',
     detail: true,                                // página tipo informe: data/projects/ordenacion-cajas-kuka.js
