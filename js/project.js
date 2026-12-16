@@ -214,12 +214,13 @@
   function paperVideo(v, k) {
     const src = parseVideo(v.src);
     const yt = src && src.kind === 'youtube';
-    const poster = yt ? `https://i.ytimg.com/vi/${src.id}/hqdefault.jpg` : v.poster;
+    const poster = yt ? `https://i.ytimg.com/vi/${src.id}/maxresdefault.jpg` : v.poster;
+    const fallback = yt ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${src.id}/hqdefault.jpg'"` : '';
     const n = String(k + 1).padStart(2, '0');
     const playIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
     return `<figure class="pvid">
       <div class="pvid-f${src ? '' : ' empty'}" data-vid="${k}">
-        ${poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async">` : ''}
+        ${poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async"${fallback}>` : ''}
         <span class="pvid-n">${n}</span>
         ${src
           ? `<button type="button" class="pvid-play" aria-label="${esc(t('project.play'))} ${k + 1}">${playIcon}</button>`
@@ -245,7 +246,7 @@
     };
     return `<section class="hero"><div class="wrap hero-grid"><div class="hero-main rb">
         <div class="rb-l">
-          <div class="hero-meta"><span>${esc(kicker)} · ${esc(p.code || '')}</span>
+          <div class="hero-meta"><span>${esc(kicker)}</span>
             ${has(p.status) ? `<span class="status">${esc(tx(p.status))}</span>` : ''}</div>
           <div><h1>${esc(tx(p.title))}</h1>
             ${(p.abstract || []).map((x) => `<p class="lead">${fmt(x)}</p>`).join('')}</div>

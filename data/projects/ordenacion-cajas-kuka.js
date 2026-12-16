@@ -24,9 +24,7 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
   meta: [
     { k: { es: 'Robot', en: 'Robot' }, v: 'KUKA KR 120 R1800 nano' },
     { k: { es: 'Alcance · carga', en: 'Reach · payload' }, v: '1803 mm · 120 kg' },
-    { k: { es: 'Simulación', en: 'Simulation' }, v: 'RoboDK · Python' },
-    { k: { es: 'Movimientos', en: 'Motions' }, v: 'PTP (MoveJ) · LIN (MoveL)' },
-    { k: { es: 'Herramienta', en: 'Tool' }, v: { es: 'Ventosa de vacío', en: 'Vacuum gripper' } }
+    { k: { es: 'Simulación', en: 'Simulation' }, v: 'RoboDK · Python' }
   ],
 
   abstract: [
@@ -39,14 +37,14 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
       en: 'An external agent was needed to arrange and sort the boxes on the pallets, since they arrived out of order after sorting and labelling.'
     }
   ],
-  keywords: ['KUKA KR 120 R1800 nano', 'RoboDK', 'Python', 'PTP / LIN', { es: 'Paletizado', en: 'Palletising' }, { es: 'Sistemas de referencia', en: 'Reference frames' }],
+  keywords: ['KUKA KR 120 R1800 nano', 'RoboDK', 'Python'],
 
   /* Tres vídeos bajo el título, uno al lado del otro */
   figure: {
     videos: [
-      { src: '', caption: '' },
-      { src: '', caption: '' },
-      { src: '', caption: '' }
+      { src: 'https://youtu.be/Nt30ig6VHsQ', caption: { es: 'Cajas pequeñas (S)', en: 'Small boxes (S)' } },
+      { src: 'https://youtu.be/KYFCH4952B4', caption: { es: 'Cajas medianas (M)', en: 'Medium boxes (M)' } },
+      { src: 'https://youtu.be/efetlKCdMx4', caption: { es: 'Cajas grandes (L)', en: 'Large boxes (L)' } }
     ]
   },
 
@@ -56,8 +54,8 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
       title: { es: 'Planteamiento', en: 'Problem statement' },
       blocks: [
         { type: 'p', items: [{
-          es: 'Se tienen distintos tipos de caja: pequeña, mediana y grande (S, M y L). Para la simulación se escogió el robot industrial KUKA KR 120 R1800 nano, de 6 ejes, que tiene capacidad de sobra para esta tarea: tiene un alcance máximo de 1803 mm y una carga nominal de 120 kg. Además, se simuló un pallet con las medidas aproximadas del de Factory I/O, 760 × 760 mm, y cajas también de tamaño aproximado al de Factory I/O: [scribd](https://www.scribd.com/document/439200250/0000215751-EN-pdf) [1].',
-          en: 'There are different box types: small, medium and large (S, M and L). The industrial robot chosen for the simulation is the 6-axis KUKA KR 120 R1800 nano, which has more than enough capacity for this task: a maximum reach of 1803 mm and a rated payload of 120 kg. A pallet was also simulated with roughly the same dimensions as the Factory I/O one, 760 × 760 mm, and boxes also sized close to the Factory I/O ones: [scribd](https://www.scribd.com/document/439200250/0000215751-EN-pdf) [1].'
+          es: 'Se tienen distintos tipos de caja: pequeña, mediana y grande (S, M y L). Para la simulación se escogió el robot industrial KUKA KR 120 R1800 nano, de 6 ejes, que tiene capacidad de sobra para esta tarea: tiene un alcance máximo de 1803 mm y una carga nominal de 120 kg. Además, se simuló un pallet con las medidas aproximadas del de Factory I/O, 760 × 760 mm, y cajas también de tamaño aproximado al de Factory I/O.',
+          en: 'There are different box types: small, medium and large (S, M and L). The industrial robot chosen for the simulation is the 6-axis KUKA KR 120 R1800 nano, which has more than enough capacity for this task: a maximum reach of 1803 mm and a rated payload of 120 kg. A pallet was also simulated with roughly the same dimensions as the Factory I/O one, 760 × 760 mm, and boxes also sized close to the Factory I/O ones.'
         }] },
         { type: 'table',
           caption: { es: 'Datos del robot y de la herramienta.', en: 'Robot and tool data.' },
@@ -68,7 +66,6 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
             [{ es: 'Alcance máximo', en: 'Maximum reach' }, '1803 mm'],
             [{ es: 'Carga nominal', en: 'Rated payload' }, '120 kg'],
             [{ es: 'Herramienta', en: 'Tool' }, { es: 'Ventosa (vacío a partir de aire comprimido)', en: 'Suction cup (vacuum from compressed air)' }],
-            [{ es: 'Activación de la herramienta', en: 'Tool activation' }, { es: '`DO 1` · `$OUT[1]` en KUKA', en: '`DO 1` · `$OUT[1]` on KUKA' }],
             [{ es: 'Pallet', en: 'Pallet' }, '760 × 760 mm']
           ] },
         { type: 'table',
@@ -80,7 +77,7 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
             ['M', '360', '600', '400', '2', { es: 'Una al lado de la otra', en: 'Side by side' }],
             ['L', '380', '380', '380', '4', { es: 'Bloque de 2 × 2', en: '2 × 2 block' }]
           ],
-          note: { es: 'Medidas aproximadas a las de Factory I/O [1].', en: 'Dimensions close to the Factory I/O ones [1].' } }
+          note: { es: '*Medidas aproximadas a las de Factory I/O.', en: '*Dimensions close to the Factory I/O ones.' } }
       ]
     },
 
@@ -89,8 +86,8 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
       title: { es: 'Objetivos y fundamentos', en: 'Goals and fundamentals' },
       blocks: [
         { type: 'p', items: [{
-          es: 'Esta simulación se implementó como inicio en la programación con Python, para obtener y reforzar conocimientos básicos sobre la trayectoria del robot: los movimientos PTP y LIN en KUKA, que en RoboDK se llaman MoveJ y MoveL. El PTP es un movimiento articular, rápido y con trayectoria curva, que se usa para desplazarse en el aire. El LIN es un movimiento en línea recta, que se usa para acercarse y alejarse de la caja con precisión. También sirvió para entender los sistemas de referencia (el del pallet y el de la herramienta) y, además, fue una actividad bastante entretenida: poder ver cómo funciona un robot y el proyecto cobrar vida en la simulación.',
-          en: 'This simulation was my starting point in programming with Python, to gain and reinforce basic knowledge of robot trajectories: the PTP and LIN motions in KUKA, which RoboDK calls MoveJ and MoveL. PTP is a joint motion, fast and with a curved path, used to travel through the air. LIN is a straight-line motion, used to approach and leave the box precisely. It also helped me understand reference frames (the pallet frame and the tool frame) and, on top of that, it was a really enjoyable exercise: seeing how a robot works and watching the project come to life in the simulation.'
+          es: 'Esta simulación se implementó para obtener y reforzar conocimientos básicos sobre la trayectoria del robot en RoboDK y con Python: los movimientos PTP y LIN en KUKA, que en RoboDK se llaman MoveJ y MoveL. También sirvió para entender los sistemas de referencia (el del pallet y el de la herramienta) y, además, fue una actividad bastante entretenida, el ver cómo funciona el robot y el proyecto cobrar vida en la simulación.',
+          en: 'This simulation was built to gain and reinforce basic knowledge of robot trajectories in RoboDK and with Python: the PTP and LIN motions in KUKA, which RoboDK calls MoveJ and MoveL. It also helped me understand reference frames (the pallet frame and the tool frame) and, on top of that, it was a really enjoyable exercise: seeing how the robot works and watching the project come to life in the simulation.'
         }] },
         { type: 'table',
           caption: { es: 'Tipos de movimiento utilizados.', en: 'Motion types used.' },
@@ -127,27 +124,17 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
         { type: 'p', items: [{ es: 'El funcionamiento es bastante sencillo:', en: 'The operation is quite simple:' }] },
         { type: 'steps', items: [
           { es: 'Se genera la caja y se guarda su posición.', en: 'The box is spawned and its position is stored.' },
-          { es: 'El robot se aproxima a ella (PTP), baja en línea recta (LIN) y activa su herramienta con una salida digital, DO 1 (`$OUT[1]` en KUKA). En este caso la herramienta es una ventosa, que genera vacío a partir de aire comprimido y "absorbe" la caja.', en: 'The robot approaches it (PTP), moves down in a straight line (LIN) and activates its tool with a digital output, DO 1 (`$OUT[1]` on KUKA). Here the tool is a suction cup, which generates vacuum from compressed air and "sucks up" the box.' },
+          { es: 'El robot se aproxima a ella (PTP), baja en línea recta (LIN) y activa su herramienta con una salida digital. En este caso la herramienta es una ventosa, que genera vacío a partir de aire comprimido y "absorbe" la caja.', en: 'The robot approaches it (PTP), moves down in a straight line (LIN) and activates its tool with a digital output. Here the tool is a suction cup, which generates vacuum from compressed air and "sucks up" the box.' },
           { es: 'Sube a una altura segura para no chocar con las cajas ya colocadas y va a la posición asignada para esa caja. Por el camino, endereza la caja en el aire.', en: 'It rises to a safe height so it does not hit the boxes already placed and goes to the position assigned to that box. On the way, it straightens the box in the air.' },
           { es: 'Baja y desactiva la herramienta con un DO 0, dejando la caja en su posición.', en: 'It moves down and deactivates the tool with a DO 0, leaving the box in its position.' }
         ] },
         { type: 'p', items: [{
-          es: 'Esto se repite 4 veces con las cajas pequeñas, 2 veces con las medianas y 4 veces con las grandes. Al terminar, la simulación muestra un mensaje confirmando que el pallet está ordenado, por ejemplo "Pallet ordenado: 4 cajas en las esquinas".',
-          en: 'This is repeated 4 times with the small boxes, 2 times with the medium ones and 4 times with the large ones. When it finishes, the simulation shows a message confirming that the pallet is sorted, for example "Pallet sorted: 4 boxes in the corners".'
+          es: 'Esto se repite 4 veces con las cajas pequeñas, 2 veces con las medianas y 4 veces con las grandes. Al terminar, la simulación muestra un mensaje confirmando que el pallet está ordenado.',
+          en: 'This is repeated 4 times with the small boxes, 2 times with the medium ones and 4 times with the large ones. When it finishes, the simulation shows a message confirming that the pallet is sorted.'
         }] }
       ]
     },
 
-    {
-      id: 'ajustes',
-      title: { es: 'Ajustes durante el desarrollo', en: 'Adjustments during development' },
-      blocks: [
-        { type: 'p', items: [{
-          es: 'Durante el desarrollo hubo que hacer algunas modificaciones. Por ejemplo, cuando una caja caía encima de otra, el robot a veces no llegaba al punto de aproximación inclinado. Se programó para que, en ese caso, pruebe alternativas en lugar de pararse. En las cajas grandes, como son cuadradas, el programa elige el agarre que obliga a girar menos la muñeca del robot.',
-          en: 'A few changes were needed during development. For example, when a box landed on top of another one, the robot sometimes could not reach the tilted approach point. It was programmed to try alternatives in that case instead of stopping. For the large boxes, since they are square, the program picks the grip that requires the least rotation of the robot\'s wrist.'
-        }] }
-      ]
-    },
 
     {
       id: 'conclusiones',
@@ -161,9 +148,6 @@ window.PROJECT_DETAILS['ordenacion-cajas-kuka'] = {
     }
   ],
 
-  references: [
-    { text: { es: 'Scribd, documento 0000215751-EN (referencia para las medidas de las cajas).', en: 'Scribd, document 0000215751-EN (reference for the box dimensions).' }, url: 'https://www.scribd.com/document/439200250/0000215751-EN-pdf' }
-  ],
 
   footerTags: 'KUKA KR 120 R1800 NANO · ROBODK · PYTHON',
   cta: {

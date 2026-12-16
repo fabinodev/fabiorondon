@@ -261,6 +261,11 @@ button.play:hover{background:rgba(255,255,255,.18);transform:scale(1.04)}
    secciones numeradas, tablas, pasos y notas.
    ===================================================================== */
 .hero-main.rb{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:stretch}
+/* cabecera ~10 % más baja que la de los demás proyectos */
+.hero-main.rb{padding-top:32px;padding-bottom:32px}
+.rb-l{gap:22px!important}
+.rb .hero h1,.hero-main.rb h1{margin-bottom:14px}
+.rb-spec div{padding:12px 0}
 .rb-l{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .rb .lead+.lead{margin-top:10px}
 .rb .lead a,.sheet a{color:var(--g-dk);text-underline-offset:3px}
