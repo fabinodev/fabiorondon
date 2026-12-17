@@ -206,8 +206,12 @@
   .arrow.side.prev { left: 2px; }
   :root { --gutter: 24px; }
   .hero-main, .hero-photo-wrap { grid-column: span 12; }
-  .hero-photo-wrap { flex-direction: column; justify-content: center; padding: 24px 0; gap: 16px; }
-  .hero-awl { position: static; transform: none; width: 100%; max-width: 340px; }
+  /* Móvil y tablet: foto girada a la izquierda y panel AWL superpuesto abajo a la derecha */
+  .hero-photo-wrap { flex-direction: column; align-items: stretch; width: 100%; max-width: 520px; margin: 0 auto; padding: 20px 6px 8px; }
+  .hero-photo { align-self: flex-start; width: 54%; max-width: 250px; padding: 8px; transform: rotate(-2deg); }
+  .hero-photo figcaption { padding: 8px 2px 2px; font-size: 13px; }
+  .hero-awl { position: relative; left: auto; bottom: auto; align-self: flex-end; width: 70%; max-width: 330px; margin-top: -64px; transform: rotate(2deg); }
+  .hero-awl .awl-head > .awl-cpu { display: none; }
   .hero h1 { font-size: 38px; }
   .kpi-cell { border-right: 0; border-bottom: 1px solid var(--line); }
   .kpi-cell:last-child { border-bottom: 0; }
