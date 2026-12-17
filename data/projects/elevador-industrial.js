@@ -38,15 +38,14 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
       toc: { es: 'El proyecto', en: 'The project' },
       title: { es: 'Un elevador con un PLC como cerebro', en: 'An elevator with a PLC for a brain' },
       intro: {
-        es: 'El elevador está controlado por un [[PLC|Ordenador industrial que lee los botones y sensores y decide qué hacen los motores y actuadores.]] de Siemens, que funciona como el «cerebro» de la máquina: recibe la información de los botones y sensores y decide en cada momento qué debe hacer el elevador.',
-        en: 'The elevator is controlled by a Siemens [[PLC|Industrial computer that reads the buttons and sensors and decides what the motors and actuators do.]], which works as the machine\'s "brain": it receives the information from the buttons and sensors and decides at every moment what the elevator must do.'
+        es: 'El elevador está controlado por un [[PLC|Ordenador industrial que lee los botones y sensores y decide qué hacen los motores y actuadores.]] de Siemens, que recibe la información de los botones y sensores y decide en cada momento qué debe hacer el elevador.',
+        en: 'The elevator is controlled by a Siemens [[PLC|Industrial computer that reads the buttons and sensors and decides what the motors and actuators do.]], which receives the information from the buttons and sensors and decides at every moment what the elevator must do.'
       },
       blocks: [
         { type: 'cols',
           prose: [
             { es: 'Tiene **cuatro plantas**: la planta cero o planta baja y los pisos 1, 2 y 3, y **una sola puerta**. En la realidad la puerta subiría con la cabina; por limitaciones de la simulación, se queda en el suelo.', en: 'It has **four floors**: the ground floor (floor zero) and floors 1, 2 and 3, and **a single door**. In reality the door would travel with the car; due to simulation limits, it stays on the ground.' },
-            { es: 'La puerta está simulada con un [[pusher neumático|Actuador accionado por aire comprimido; aquí representa la apertura y el cierre de la puerta.]] que se activa o se desactiva para representar la apertura y el cierre.', en: 'The door is simulated with a [[pneumatic pusher|Compressed-air actuator; here it represents the door opening and closing.]] that is switched on or off to represent opening and closing.' },
-            { es: 'Todo el sistema está **simulado por ordenador**, lo que permite probarlo y provocar averías a propósito sin riesgo para nadie.', en: 'The whole system is **simulated on a computer**, which makes it possible to test it and cause faults on purpose without any risk to anyone.' }
+            { es: 'La puerta está simulada con un [[pusher neumático|Actuador accionado por aire comprimido; aquí representa la apertura y el cierre de la puerta.]] que se activa o se desactiva para representar la apertura y el cierre.', en: 'The door is simulated with a [[pneumatic pusher|Compressed-air actuator; here it represents the door opening and closing.]] that is switched on or off to represent opening and closing.' }
           ],
           panel: { title: { es: 'Qué incluye', en: 'What it includes' }, items: [
             { es: 'Un botón de llamada en cada piso.', en: 'A call button on every floor.' },
@@ -56,8 +55,7 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
             { es: 'Protección ante emergencias, averías y cortes de corriente.', en: 'Protection against emergencies, faults and power cuts.' }
           ] }
         }
-      ],
-      next: { es: 'Así responde el elevador cuando alguien lo llama.', en: 'This is how the elevator responds when someone calls it.' }
+      ]
     },
 
     {
@@ -72,11 +70,10 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
           { tag: 'MOTOR', t: { es: 'Viaje', en: 'Travel' }, d: { es: 'La cabina sube o baja hacia ese piso.', en: 'The car goes up or down towards that floor.' } },
           { tag: { es: 'SENSOR DE FRENADO', en: 'SLOW-DOWN SENSOR' }, t: { es: 'Aproximación', en: 'Approach' }, d: { es: 'Un sensor antes de cada piso avisa de que la cabina se acerca y el elevador reduce la velocidad, como los ascensores reales.', en: 'A sensor before each floor warns that the car is approaching and the elevator slows down, like real lifts do.' } },
           { tag: { es: 'SENSOR DE PISO', en: 'FLOOR SENSOR' }, t: { es: 'Llegada', en: 'Arrival' }, d: { es: 'El sensor del piso detecta que la cabina ha llegado y el elevador se detiene con suavidad.', en: 'The floor sensor detects that the car has arrived and the elevator stops smoothly.' } },
-          { tag: 'PUSHER', t: { es: 'Puerta', en: 'Door' }, d: { es: 'La puerta se abre automáticamente y, pasados unos segundos, se vuelve a cerrar.', en: 'The door opens automatically and closes again after a few seconds.' } },
+          { tag: 'PUSHER', t: { es: 'Puerta', en: 'Door' }, d: { es: 'La puerta se abre automáticamente y, pasados unos segundos determinados, se vuelve a cerrar.', en: 'The door opens automatically and closes again after a set number of seconds.' } },
           { tag: { es: 'CONDICIÓN', en: 'CONDITION' }, t: { es: 'Continuar', en: 'Carry on' }, d: { es: 'El elevador solo sigue cuando la puerta está **completamente cerrada**.', en: 'The elevator only carries on when the door is **fully closed**.' } }
         ] }
-      ],
-      next: { es: 'Desde el panel de mando se pone en marcha, se para y se rearma.', en: 'The control panel is used to start, stop and reset it.' }
+      ]
     },
 
     {
@@ -99,8 +96,7 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
             { es: 'Fallo', en: 'Fault' }
           ] }
         }
-      ],
-      next: { es: 'La parte más importante: qué hace el elevador cuando algo va mal.', en: 'The most important part: what the elevator does when something goes wrong.' }
+      ]
     },
 
     {
@@ -127,8 +123,7 @@ window.PROJECT_DETAILS['elevador-industrial'] = {
         { type: 'prose', items: [
           { es: 'Para comprobar que todo esto funciona, el simulador permite **provocar averías**, por ejemplo hacer que un sensor deje de detectar, y observar cómo reacciona el elevador.', en: 'To check that all this works, the simulator makes it possible to **cause faults**, for example making a sensor stop detecting, and watch how the elevator reacts.' }
         ] }
-      ],
-      next: { es: 'El mismo programa puede crecer con el edificio.', en: 'The same program can grow with the building.' }
+      ]
     },
 
     {

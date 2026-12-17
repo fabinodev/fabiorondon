@@ -27,8 +27,8 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
   cta: {
     title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
     text: {
-      es: 'Si te interesa la regulación PID con CONT_C, el split range o cómo llevarlo a una planta real con varios tanques, otros lazos PID y supervisión HMI/SCADA, escríbeme.',
-      en: 'If you are interested in PID control with CONT_C, the split range or how to take it to a real plant with several tanks, other PID loops and HMI/SCADA supervision, get in touch.'
+      es: 'Si te interesa ver cómo llevarlo a una planta real con varios tanques, otros lazos PID y supervisión HMI/SCADA, escríbeme.',
+      en: 'If you are interested in how to take it to a real plant with several tanks, other PID loops and HMI/SCADA supervision, get in touch.'
     }
   },
 
