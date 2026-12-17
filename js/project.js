@@ -20,6 +20,9 @@
       .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<dfn tabindex="0" data-tip="$2">$1</dfn>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|proyecto\.html|assets\/)[^)\s]+)\)/g, (m, txt, url) =>
+        `<a href="${url}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''}>${txt}</a>`)
       .replace(/\n/g, '<br>');
   }
   const paras = (list) => (list || []).map((x) => `<p>${fmt(x)}</p>`).join('');
@@ -189,6 +192,88 @@
     </div></div>`;
   }
 
+  /* ---------- Formato "técnico" (layout: 'paper') ----------
+     Variante más sobria de la plantilla: misma cabecera que los demás
+     proyectos con la ficha técnica al lado, varios vídeos bajo el título
+     y un cuerpo de lectura con secciones numeradas, tablas y pasos. */
+  const PAPER = {
+    p: (b) => `<div class="prose">${paras(b.items)}</div>`,
+    table: (b, n) => {
+      const mono = b.mono || [], num = b.num || [];
+      const cls = (i) => [mono.includes(i) ? 'code' : '', num.includes(i) ? 'num' : ''].filter(Boolean).join(' ');
+      const td = (c, i) => `<td${cls(i) ? ` class="${cls(i)}"` : ''}>${i === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`;
+      return `<figure class="ptab"><figcaption><b>${esc(t('paper.table', { n }))}</b>${fmt(b.caption)}</figcaption>
+        <div class="tbl"><div class="tbl-s"><table><thead><tr>${b.head.map((h, i) => `<th${num.includes(i) ? ' class="num"' : ''}>${esc(tx(h))}</th>`).join('')}</tr></thead>
+        <tbody>${b.rows.map((r) => `<tr>${r.map(td).join('')}</tr>`).join('')}</tbody></table></div>
+        ${has(b.note) ? `<p>${fmt(b.note)}</p>` : ''}</div></figure>`;
+    },
+    steps: (b) => `<ol class="psteps">${b.items.map((i) => `<li>${fmt(i)}</li>`).join('')}</ol>`,
+    note: (b) => `<aside class="pnote"><b>${esc(tx(b.label))}</b><p>${fmt(b.text)}</p></aside>`
+  };
+
+  function paperVideo(v, k) {
+    const src = parseVideo(v.src);
+    const yt = src && src.kind === 'youtube';
+    const poster = yt ? `https://i.ytimg.com/vi/${src.id}/maxresdefault.jpg` : v.poster;
+    const fallback = yt ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${src.id}/hqdefault.jpg'"` : '';
+    const n = String(k + 1).padStart(2, '0');
+    const playIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+    return `<figure class="pvid">
+      <div class="pvid-f${src ? '' : ' empty'}" data-vid="${k}">
+        ${poster ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async"${fallback}>` : ''}
+        <span class="pvid-n">${n}</span>
+        ${src
+          ? `<button type="button" class="pvid-play" aria-label="${esc(t('project.play'))} ${k + 1}">${playIcon}</button>`
+          : `<span class="pvid-play" aria-hidden="true">${playIcon}</span><span class="pvid-ph">${esc(t('paper.videoPending', { n: k + 1 }))}</span>`}
+      </div>
+      ${has(v.caption) ? `<figcaption>${fmt(v.caption)}</figcaption>` : ''}</figure>`;
+  }
+
+  function paperPage() {
+    const vids = (p.figure || {}).videos || [];
+    const secs = (p.sections || []).filter((s) => s && s.id);
+    let tableN = 0;
+    const cat = (window.CATEGORIES || []).find((c) => c.id === p.category);
+    const kicker = has(p.kicker) ? tx(p.kicker) : t('pp.kicker', { cat: cat ? tx(cat.label) : '' });
+    const led = p.led || '#9CA3AF';
+    const meta = (p.meta || []).filter((m) => has(m.v));
+    const badges = (p.keywords || []).map((x, i) => `<span class="badge${i < 2 ? ' ac' : ''}">${esc(tx(x))}</span>`).join('');
+    const refs = p.references || [];
+    const pad2 = (i) => String(i + 1).padStart(2, '0');
+    const section = (s, i) => {
+      const blocks = (s.blocks || []).map((b) => (PAPER[b.type] ? PAPER[b.type](b, b.type === 'table' ? ++tableN : 0) : '')).join('');
+      return `<section class="psec" id="${esc(s.id)}"><h2><span class="pnum">${pad2(i)}</span>${esc(tx(s.title))}</h2>${blocks}</section>`;
+    };
+    return `<section class="hero"><div class="wrap hero-grid"><div class="hero-main rb">
+        <div class="rb-l">
+          <div class="hero-meta"><span>${esc(kicker)}</span>
+            ${has(p.status) ? `<span class="status">${esc(tx(p.status))}</span>` : ''}</div>
+          <div><h1>${esc(tx(p.title))}</h1>
+            ${(p.abstract || []).map((x) => `<p class="lead">${fmt(x)}</p>`).join('')}</div>
+          ${badges ? `<div class="badges">${badges}</div>` : ''}
+        </div>
+        ${meta.length ? `<dl class="rb-spec">${meta.map((m) => `<div><dt>${esc(tx(m.k))}</dt><dd>${fmt(m.v)}</dd></div>`).join('')}</dl>` : ''}
+      </div></div></section>
+      ${vids.length ? `<section class="video rb-vids" id="videos" aria-label="${esc(t('pp.video'))}"><div class="wrap"><div class="pvids">${vids.map(paperVideo).join('')}</div></div></section>` : ''}
+      <div class="body"><div class="wrap layout">
+        <div class="sheet">${secs.map(section).join('')}
+          ${refs.length ? `<section class="psec prefs" id="referencias"><h2><span class="pnum">—</span>${esc(t('paper.refs'))}</h2><ol>${refs.map((r) =>
+            `<li>${fmt(r.text)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//, ''))}</a>` : ''}</li>`).join('')}</ol></section>` : ''}
+        </div>
+        <aside class="side"><nav class="toc ptoc" aria-label="${esc(t('pp.tocLabel'))}"><h3>${esc(t('paper.contents'))}</h3>
+          <ol id="toc">${secs.map((s, i) => `<li><a href="#${esc(s.id)}"><span>${pad2(i)}</span>${esc(tx(s.title))}</a></li>`).join('')}
+          ${refs.length ? `<li><a href="#referencias"><span>—</span>${esc(t('paper.refs'))}</a></li>` : ''}</ol></nav></aside>
+      </div></div>`;
+  }
+
+  function startPaperVideo(k) {
+    const v = ((p.figure || {}).videos || [])[k];
+    const src = v && parseVideo(v.src);
+    const box = main.querySelector(`[data-vid="${k}"]`);
+    if (!src || !box) return;
+    box.innerHTML = videoEmbed(src);
+  }
+
   function ctaSection() {
     const c = p.cta || {};
     return `<section class="cta" id="contacto"><div class="wrap"><div class="cta-box">
@@ -210,7 +295,11 @@
   /* ---------- Pintar ---------- */
   function render() {
     if (!p) return notFound();
-    main.innerHTML = heroSection() + videoSection() + specsSection() + bodySection() + ctaSection();
+    const paper = p.layout === 'paper';
+    document.body.classList.toggle('is-paper', paper);
+    main.innerHTML = paper
+      ? paperPage() + ctaSection()
+      : heroSection() + videoSection() + specsSection() + bodySection() + ctaSection();
 
     /* Enlaces de sección en la cabecera (capítulos con "nav") */
     document.getElementById('sec-links').innerHTML = (p.chapters || []).filter((c) => has(c.nav))
@@ -227,6 +316,7 @@
 
     const play = document.getElementById('play');
     if (play) play.addEventListener('click', startVideo);
+    main.querySelectorAll('.pvid-play').forEach((b) => { if (b.tagName === 'BUTTON') b.addEventListener('click', () => startPaperVideo(+b.closest('[data-vid]').dataset.vid)); });
     main.querySelectorAll('[data-shot]').forEach((b) => b.addEventListener('click', () => openLightbox(+b.dataset.shot, b)));
     initScroll();
   }
@@ -242,9 +332,9 @@
   /* ---------- Línea de proceso e índice: se encienden al hacer scroll ---------- */
   let onScroll = null;
   function initScroll() {
-    const flow = document.getElementById('flow');
+    const flow = document.getElementById('flow') || main.querySelector('.sheet');
     const bar = document.getElementById('bar');
-    const chaps = flow ? [...flow.querySelectorAll('.chap')] : [];
+    const chaps = flow ? [...flow.querySelectorAll('.chap, .psec')] : [];
     const links = [...document.querySelectorAll('#toc a')];
     let ticking = false;
     const update = () => {

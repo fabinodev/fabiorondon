@@ -15,11 +15,7 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
     { t: 'CONT_C · FB41', accent: true },
     { t: 'SPLIT RANGE', accent: true },
     { t: 'SIMATIC STEP 7' },
-    { t: 'KOP' },
-    { t: 'SCALE · UNSCALE' },
-    { t: 'OB35 · 100 ms' },
-    { t: 'Factory I/O' },
-    { t: 'PLCSIM' }
+    { t: 'KOP' }
   ],
   specs: [
     { k: { es: 'AUTÓMATA', en: 'PLC' }, v: 'S7-300\nCPU 315-2 PN/DP' },
@@ -31,8 +27,8 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
   cta: {
     title: { es: '¿Quieres ver la programación o cómo escalarlo?', en: 'Want to see the program or how to scale it?' },
     text: {
-      es: 'Si te interesa la regulación PID con CONT_C, el split range o cómo llevarlo a una planta real con varios tanques, otros lazos PID y supervisión HMI/SCADA, escríbeme.',
-      en: 'If you are interested in PID control with CONT_C, the split range or how to take it to a real plant with several tanks, other PID loops and HMI/SCADA supervision, get in touch.'
+      es: 'Si te interesa ver cómo llevarlo a una planta real con varios tanques, otros lazos PID y supervisión HMI/SCADA, escríbeme.',
+      en: 'If you are interested in how to take it to a real plant with several tanks, other PID loops and HMI/SCADA supervision, get in touch.'
     }
   },
 
@@ -64,8 +60,7 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
             { es: 'Pilotos de señalización.', en: 'Signal pilot lights.' }
           ] }
         }
-      ],
-      next: { es: 'El corazón del proyecto: un solo regulador para dos válvulas.', en: 'The heart of the project: a single controller for two valves.' }
+      ]
     },
 
     {
@@ -104,31 +99,25 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
             { es: 'Todas las señales de la planta son **analógicas** y se convierten a unidades reales con los bloques estándar SCALE (FC105) y UNSCALE (FC106).', en: 'All plant signals are **analogue** and are converted to real units with the standard SCALE (FC105) and UNSCALE (FC106) blocks.' },
             { es: 'La ganancia proporcional (**0,8**), el tiempo integral (**5 s**) y el tiempo derivativo (**300 ms**) se ajustaron observando la respuesta del sistema y con cálculos. El objetivo: que el nivel alcance la consigna de forma rápida, sin oscilaciones y sin sobrepasarla en exceso.', en: 'The proportional gain (**0.8**), integral time (**5 s**) and derivative time (**300 ms**) were tuned by watching the system response and with calculations. The goal: for the level to reach the setpoint quickly, without oscillating and without overshooting too much.' }
           ]
-        },
-        { type: 'chips', groups: [
-          { h: { es: 'BLOQUES ESTÁNDAR', en: 'STANDARD BLOCKS' }, items: ['CONT_C (FB41)', 'SCALE (FC105)', 'UNSCALE (FC106)'] },
-          { h: { es: 'ORGANIZACIÓN', en: 'ORGANISATION' }, items: [{ es: 'OB1 · ciclo · FC2', en: 'OB1 · cycle · FC2' }, { es: 'OB35 · 100 ms · FC1', en: 'OB35 · 100 ms · FC1' }, { es: 'OB100 · arranque', en: 'OB100 · start-up' }] },
-          { h: { es: 'PARÁMETROS PID', en: 'PID PARAMETERS' }, items: ['Kp 0,8', 'Ti 5 s', 'Td 300 ms'] }
-        ] }
-      ],
-      next: { es: 'Regular no basta: la máquina también tiene que saber cuándo puede funcionar.', en: 'Regulating is not enough: the machine also needs to know when it is allowed to run.' }
+        }
+      ]
     },
 
     {
       id: 'control',
       nav: { es: 'Control', en: 'Control' },
       toc: { es: 'Control general', en: 'General control' },
-      title: { es: 'Una sola marca decide si la máquina funciona', en: 'A single flag decides whether the machine runs' },
+      title: { es: 'El permiso', en: 'The permission' },
       intro: {
-        es: 'Además del lazo de regulación, un bloque de control general (FC2) decide si la máquina puede funcionar. Todo el programa depende de una sola [[marca|Bit de memoria interna del PLC.]], **MARCHA**: el resto de la lógica mira esa marca y nunca los pulsadores directamente.',
-        en: 'Besides the control loop, a general control block (FC2) decides whether the machine can run. The whole program depends on a single [[flag|Internal memory bit of the PLC.]], **MARCHA** (run): the rest of the logic looks at that flag and never at the push buttons directly.'
+        es: 'Además del lazo de regulación, un bloque de control general decide si la máquina puede funcionar. Todo el programa depende de una sola [[marca|Bit de memoria interna del PLC.]], **MARCHA**: el resto de la lógica mira esa marca y nunca los pulsadores directamente.',
+        en: 'Besides the control loop, a general control block decides whether the machine can run. The whole program depends on a single [[flag|Internal memory bit of the PLC.]], **MARCHA** (run): the rest of the logic looks at that flag and never at the push buttons directly.'
       },
       blocks: [
         { type: 'cols',
           prose: [
             { es: '**Marcha y paro:** el pulsador de marcha arranca el sistema y el de paro lo detiene. El paro está cableado como contacto normalmente cerrado: si el cable se rompe, la máquina se para.', en: '**Start and stop:** the start button starts the system and the stop button stops it. Stop is wired as a normally closed contact: if the wire breaks, the machine stops.' },
             { es: '**Parada de emergencia memorizada:** al pulsar la seta, todo se detiene. Al soltarla no basta con volver a pulsar marcha: hace falta un rearme consciente con el pulsador RESET. Esto evita que la máquina arranque por accidente.', en: '**Latched emergency stop:** pressing the mushroom button stops everything. Releasing it and pressing start again is not enough: a deliberate reset with the RESET button is required. This prevents the machine from starting by accident.' },
-            { es: '**Modo manual:** el operario puede tomar el control y abrir cada válvula por separado con dos potenciómetros, de 0 a 100 %. Mientras tanto el PID queda en espera y, al volver a automático, retoma el control sin saltos bruscos en las válvulas.', en: '**Manual mode:** the operator can take control and open each valve separately with two potentiometers, from 0 to 100 %. Meanwhile the PID waits and, when switching back to automatic, takes over again without sudden jumps in the valves.' },
+            { es: '**Modo manual:** el operario puede tomar el control y abrir cada válvula por separado con dos potenciómetros. Mientras tanto el PID queda en espera y, al volver a automático, retoma el control sin saltos bruscos en las válvulas debido a su configuración.', en: '**Manual mode:** the operator can take control and open each valve separately with two potentiometers. Meanwhile the PID waits and, when switching back to automatic, takes over again without sudden jumps in the valves thanks to its configuration.' },
             { es: '**Arranque seguro:** al reiniciar el PLC, un bloque de arranque (OB100) anula la marcha. La máquina nunca se pone en marcha sola después de un corte o un reinicio. Las emergencias y los fallos, en cambio, se conservan y obligan a rearmar.', en: '**Safe start-up:** when the PLC restarts, a start-up block (OB100) cancels the run flag. The machine never starts on its own after a power cut or a restart. Emergencies and faults, however, are kept and require a reset.' }
           ],
           panel: { title: { es: 'Pilotos de señalización', en: 'Signal pilot lights' }, items: [
@@ -139,15 +128,14 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
             { es: 'Emergencia y fallos tienen pilotos distintos para saber de un vistazo qué ha ocurrido.', en: 'Emergency and faults have separate lights, so you can tell at a glance what happened.' }
           ] }
         }
-      ],
-      next: { es: 'Y cuando algo va mal, el sistema lo detecta por sí mismo.', en: 'And when something goes wrong, the system detects it by itself.' }
+      ]
     },
 
     {
       id: 'fallos',
       nav: { es: 'Fallos', en: 'Faults' },
       toc: { es: 'Detección de fallos', en: 'Fault detection' },
-      title: { es: 'Dos situaciones anómalas vigiladas', en: 'Two abnormal situations monitored' },
+      title: { es: 'Seguridad', en: 'Safety' },
       intro: { es: 'Cada fallo se memoriza, detiene la máquina, enciende el piloto de fallo y solo se borra con el pulsador de rearme.', en: 'Each fault is latched, stops the machine, turns on the fault light and is only cleared with the reset button.' },
       blocks: [
         { type: 'seq', items: [
@@ -169,15 +157,10 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
               { es: 'Un caudal insuficiente', en: 'Insufficient flow' }
             ] }
         ] },
-        { type: 'guard', items: [
-          { t: { es: 'Consigna limitada', en: 'Limited setpoint' }, d: { es: 'Para que el fallo de nivel alto no salte durante el funcionamiento normal, la consigna máxima se limitó a 2800 mm.', en: 'So that the high-level fault does not trip during normal operation, the maximum setpoint was limited to 2800 mm.' } },
-          { t: { es: 'Emergencia durante el vaciado', en: 'Emergency during the drain' }, d: { es: 'Si se pulsa una emergencia durante el vaciado de seguridad, este también se detiene.', en: 'If an emergency stop is pressed during the safety drain, the drain stops too.' } }
-        ] },
         { type: 'prose', items: [
           { es: '**Pruebas:** los fallos se probaron en la simulación provocándolos a propósito: llenando de más en modo manual, cambiando la consigna de golpe e inyectando fallos en el sensor de nivel desde Factory I/O. En cada prueba se comprobó la reacción del sistema, el estado de los pilotos y el rearme.', en: '**Testing:** the faults were tested in simulation by causing them on purpose: overfilling in manual mode, changing the setpoint suddenly and injecting faults into the level sensor from Factory I/O. Each test checked the system reaction, the state of the pilot lights and the reset.' }
         ] }
-      ],
-      next: { es: 'Llegar hasta aquí supuso resolver varios retos.', en: 'Getting here meant solving several challenges.' }
+      ]
     },
 
     {
@@ -185,18 +168,16 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
       nav: { es: 'Retos', en: 'Challenges' },
       toc: { es: 'Retos y soluciones', en: 'Challenges and solutions' },
       title: { es: 'Retos y soluciones', en: 'Challenges and solutions' },
-      intro: { es: 'Los seis problemas principales y cómo se resolvieron.', en: 'The six main problems and how they were solved.' },
+      intro: { es: 'Los cinco problemas principales y cómo se resolvieron.', en: 'The five main problems and how they were solved.' },
       blocks: [
         { type: 'pipe', items: [
           { tag: 'SPLIT RANGE', t: { es: 'Una salida, dos válvulas', en: 'One output, two valves' }, d: { es: 'La salida se separa según su signo y el valor negativo se convierte en positivo para la válvula de vaciado. La válvula que no actúa queda siempre cerrada, incluso cuando la salida pasa justo por cero.', en: 'The output is split by its sign and the negative value is made positive for the drain valve. The idle valve always stays closed, even when the output passes exactly through zero.' } },
           { tag: 'SCALE · UNSCALE', t: { es: 'Escalado analógico', en: 'Analogue scaling' }, d: { es: 'El PLC trabaja con enteros de 0 a 27648, el PID con milímetros y porcentajes, y la planta con tensiones. Cada señal se escala a la entrada y se desescala a la salida, para calcular siempre en valores comprensibles.', en: 'The PLC works with integers from 0 to 27648, the PID with millimetres and percentages, and the plant with voltages. Each signal is scaled at the input and unscaled at the output, so all calculations use meaningful values.' } },
           { tag: { es: 'ESTADOS', en: 'STATES' }, t: { es: 'Manual sin romper el automático', en: 'Manual without breaking automatic' }, d: { es: 'Un selector de estados (automático, manual, paro y vaciado de seguridad): solo el estado activo escribe las salidas. Al pasar a manual el PID queda en espera y se vuelve a automático sin saltos.', en: 'A state selector (automatic, manual, stop and safety drain): only the active state writes the outputs. In manual the PID waits, so switching back to automatic has no jumps.' } },
-          { tag: 'MARCHA', t: { es: 'Seguridad por encima de todo', en: 'Safety above all' }, d: { es: 'Emergencia, paro y fallos prevalecen sobre cualquier modo, incluido el manual. Como toda la lógica depende de la marca de marcha, basta con que caiga para que las válvulas se cierren.', en: 'Emergency, stop and faults override any mode, manual included. Since all logic depends on the run flag, it only has to drop for the valves to close.' } },
-          { tag: { es: 'VACIADO', en: 'DRAIN' }, t: { es: 'Evitar bloqueos', en: 'Avoiding lock-ups' }, d: { es: 'El fallo de nivel alto podía dejar la máquina bloqueada con el tanque lleno. El vaciado de seguridad la lleva automáticamente a un estado desde el que se puede rearmar.', en: 'The high-level fault could leave the machine locked with a full tank. The safety drain automatically brings it to a state from which it can be reset.' } },
-          { tag: 'OB1 · OB35', t: { es: 'Dos velocidades de ejecución', en: 'Two execution rates' }, d: { es: 'El PID corre en una interrupción cada 100 ms y el control general en el ciclo normal. Hubo que organizar qué bloque calcula cada señal para que compartan información sin conflictos.', en: 'The PID runs in a 100 ms interrupt and general control in the normal cycle. It took organising which block computes each signal so they share information without conflicts.' } }
+          { tag: 'MARCHA', t: { es: 'Seguridad', en: 'Safety' }, d: { es: 'Emergencia, paro y fallos prevalecen sobre cualquier modo, incluido el manual. Como toda la lógica depende de la marca de marcha, basta con que caiga para que las válvulas se cierren.', en: 'Emergency, stop and faults override any mode, manual included. Since all logic depends on the run flag, it only has to drop for the valves to close.' } },
+          { tag: { es: 'VACIADO', en: 'DRAIN' }, t: { es: 'Evitar bloqueos', en: 'Avoiding lock-ups' }, d: { es: 'El fallo de nivel alto podía dejar la máquina bloqueada con el tanque lleno. El vaciado de seguridad la lleva automáticamente a un estado desde el que se puede rearmar.', en: 'The high-level fault could leave the machine locked with a full tank. The safety drain automatically brings it to a state from which it can be reset.' } }
         ] }
-      ],
-      next: { es: 'La misma estructura sirve para mucho más que un tanque.', en: 'The same structure works for much more than one tank.' }
+      ]
     },
 
     {

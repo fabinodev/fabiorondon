@@ -69,7 +69,11 @@ Con `detail: true`, crea `data/projects/<id>.js` copiando `data/projects/clasifi
 
 Tipos de bloque dentro de un capítulo: `prose`, `tldr`, `cols`, `pipe`, `route`, `tableProse`, `table` (tabla genérica: `head`, `rows`, `legend`, `prose` opcional), `register`, `proseCode`, `chips`, `seq`, `guard`, `gallery`, `io`. El archivo de cajas tiene un ejemplo de casi todos.
 
-Formato de texto: `**negrita**`, `*cursiva*` y `[[término|definición]]` (muestra la definición al pasar el ratón).
+Formato de texto: `**negrita**`, `*cursiva*` `` `código` ``, `[texto](enlace)` y `[[término|definición]]` (muestra la definición al pasar el ratón).
+
+### Formato técnico (`layout: 'paper'`)
+
+Variante más sobria de la plantilla para proyectos más académicos: el archivo de detalle lleva `layout: 'paper'` (ejemplo: `data/projects/ordenacion-cajas-kuka.js`). Cabecera como la de los demás proyectos con la ficha técnica a la derecha (`meta`), texto de entrada (`abstract`) y etiquetas (`keywords`), vídeos en fila bajo el título (`figure.videos: [{ src, caption }]`, el hueco muestra "pendiente" mientras `src` esté vacío), `sections` numeradas con bloques `p`, `table` (`caption`, `head`, `rows`, `note`), `steps` y `note`, y `references`.
 
 ## Añadir formación o herramientas
 

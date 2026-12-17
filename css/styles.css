@@ -117,13 +117,10 @@
 .tab { flex: 1 1 180px; border: 1px solid transparent; background: var(--bg); color: var(--ink-2); padding: 14px 18px; border-radius: var(--r-sm); display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: border-color .2s, background .2s, color .2s; }
 .tab:hover { border-color: var(--ink); }
 .tab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
-.tab .n { opacity: .7; }
 .tab .sym-bridge { opacity: 0; transition: opacity .2s; }
 .tab[aria-selected="true"] .sym-bridge, .tab:hover .sym-bridge { opacity: 1; }
 
 .projects-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 8px; }
-.pager { display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.pager .count { margin-right: 8px; }
 .track-wrap { position: relative; }
 .arrow.side { position: absolute; top: 50%; z-index: 3; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 1px solid var(--ink); background: var(--ink); color: var(--on-ink); box-shadow: 0 10px 24px -8px var(--shadow); cursor: pointer; transform: translateY(-50%); transition: transform .2s, background .2s, color .2s; }
 .arrow.side.next { right: -26px; }
@@ -209,8 +206,13 @@
   .arrow.side.prev { left: 2px; }
   :root { --gutter: 24px; }
   .hero-main, .hero-photo-wrap { grid-column: span 12; }
-  .hero-photo-wrap { flex-direction: column; justify-content: center; padding: 24px 0; gap: 16px; }
-  .hero-awl { position: static; transform: none; width: 100%; max-width: 340px; }
+  /* Móvil y tablet: foto girada a la izquierda, subiendo sobre la cabecera, y panel AWL superpuesto abajo a la derecha */
+  .hero-photo-wrap { flex-direction: column; align-items: stretch; width: 100%; max-width: 520px; margin: -24px auto 0; padding: 0 6px 8px; z-index: 2; pointer-events: none; }
+  .hero-photo-wrap > * { pointer-events: auto; }
+  .hero-photo { align-self: flex-start; width: 54%; max-width: 250px; padding: 8px; transform: rotate(-2deg); }
+  .hero-photo figcaption { padding: 8px 4px 2px; font-size: 13px; }
+  .hero-awl { position: relative; left: auto; bottom: auto; align-self: flex-end; width: 70%; max-width: 330px; margin-top: -64px; transform: rotate(2deg); }
+  .hero-awl .awl-head > .awl-cpu { display: none; }
   .hero h1 { font-size: 38px; }
   .kpi-cell { border-right: 0; border-bottom: 1px solid var(--line); }
   .kpi-cell:last-child { border-bottom: 0; }
