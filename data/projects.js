@@ -37,7 +37,7 @@ window.PROJECTS = [
     detail: true,                                // tiene página detallada en data/projects/clasificacion-cajas.js
     thumb: '',                                   // imagen de la tarjeta, p. ej. 'assets/img/cajas.jpg'
     thumbPlaceholder: { es: '[VÍDEO · FACTORY I/O]', en: '[VIDEO · FACTORY I/O]' },
-    video: 'https://youtu.be/uB2QaSMXvVo',       // 'assets/video/cajas.mp4' o URL de YouTube / Vimeo
+    video: 'https://youtu.be/iHr83jMe95I',       // 'assets/video/cajas.mp4' o URL de YouTube / Vimeo
     pdf: ''                                      // 'assets/docs/clasificacion-cajas.pdf'
   },
 
