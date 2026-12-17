@@ -60,8 +60,7 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
             { es: 'Pilotos de señalización.', en: 'Signal pilot lights.' }
           ] }
         }
-      ],
-      next: { es: 'El corazón del proyecto: un solo regulador para dos válvulas.', en: 'The heart of the project: a single controller for two valves.' }
+      ]
     },
 
     {
@@ -108,7 +107,7 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
       id: 'control',
       nav: { es: 'Control', en: 'Control' },
       toc: { es: 'Control general', en: 'General control' },
-      title: { es: 'Una sola marca decide si la máquina funciona', en: 'A single flag decides whether the machine runs' },
+      title: { es: 'El permiso', en: 'The permission' },
       intro: {
         es: 'Además del lazo de regulación, un bloque de control general decide si la máquina puede funcionar. Todo el programa depende de una sola [[marca|Bit de memoria interna del PLC.]], **MARCHA**: el resto de la lógica mira esa marca y nunca los pulsadores directamente.',
         en: 'Besides the control loop, a general control block decides whether the machine can run. The whole program depends on a single [[flag|Internal memory bit of the PLC.]], **MARCHA** (run): the rest of the logic looks at that flag and never at the push buttons directly.'
@@ -136,7 +135,7 @@ window.PROJECT_DETAILS['pid-split-range-tanque'] = {
       id: 'fallos',
       nav: { es: 'Fallos', en: 'Faults' },
       toc: { es: 'Detección de fallos', en: 'Fault detection' },
-      title: { es: 'Dos situaciones anómalas vigiladas', en: 'Two abnormal situations monitored' },
+      title: { es: 'Seguridad', en: 'Safety' },
       intro: { es: 'Cada fallo se memoriza, detiene la máquina, enciende el piloto de fallo y solo se borra con el pulsador de rearme.', en: 'Each fault is latched, stops the machine, turns on the fault light and is only cleared with the reset button.' },
       blocks: [
         { type: 'seq', items: [
