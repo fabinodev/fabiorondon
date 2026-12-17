@@ -9,7 +9,7 @@ Se publica en **Netlify** (https://fabiorondon.netlify.app) y también funciona 
 ├── index.html            Inicio: presentación, sobre mí, proyectos, formación, herramientas, contacto
 ├── proyecto.html         Plantilla única de proyecto (proyecto.html?id=...)
 ├── 404.html              Página de error con el mismo estilo
-├── favicon.svg           Puerta AND (IEC 60617)
+├── favicon.ico, favicon-192.png, apple-touch-icon.png   Icono "F" de Fabio
 ├── data/
 │   ├── projects.js       ← CATEGORÍAS Y PROYECTOS (el archivo que más vas a tocar)
 │   ├── projects/         ← Página completa de cada proyecto (un archivo por proyecto)
